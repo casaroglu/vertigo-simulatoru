@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertigo interaktif dersi</title>
+<meta name="claude:search" content="Türkçe interaktif vertigo dersi: 3D hasta ve labirent modelinde BPPV testleri (Dix-Hallpike, supine roll, bow-and-lean) ve tedavi manevraları (Epley, Semont, Lempert, Gufoni, Vannucchi, Yacovino) sırasında partikül hareketi ile nistagmus eşzamanlı gösterilir. Santral-periferik ayrımı için HINTS demosu, anamnez soruları, tıklanabilir tanı-tedavi algoritma ağacı, tedavi özeti ve kaynaklar bulunur. Açık renkli (isteğe bağlı karanlık mod), periferik ve santral bulguların ayrı renklerle işaretlendiği sekmeli tıp eğitim simülatörü.">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('vdmode')||'light';const f=+localStorage.getItem('vdfs');if(f)document.documentElement.style.setProperty('--fs',f)}catch(e){document.documentElement.dataset.mode='light'}</script>
+<style>
+:root{--fs:1;color-scheme:light;--bg:#f4f6f9;--panel:#ffffff;--panel2:#eef2f6;--line:#d6dee7;--ink:#152230;--mut:#586878;--acc:#0e7c86;--onacc:#ffffff;--exc:#1a8a3a;--inh:#c62828;--warn:#b45309;--per:#1d64c8;--cen:#8a3fb8;--yes:#1a8a3a;--no:#c62828;--perbg:rgba(29,100,200,.07);--cenbg:rgba(138,63,184,.07);--ch:#0f8f86;--cv:#b7791f;--ct:#d6336c}
+:root[data-mode=dark]{color-scheme:dark;--bg:#0e1318;--panel:#161d25;--panel2:#1c2530;--line:#2a3542;--ink:#e8eef4;--mut:#9aa8b6;--acc:#2ec4b6;--onacc:#04201e;--exc:#3ddc84;--inh:#ff6b6b;--warn:#ffb547;--per:#5aa9ff;--cen:#c39bff;--yes:#3ddc84;--no:#ff6b6b;--perbg:rgba(90,169,255,.09);--cenbg:rgba(195,155,255,.09);--ch:#7fdbca;--cv:#ffd166;--ct:#f783ac}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--fs))/1.55 -apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.notice{background:var(--panel2);border-bottom:1px solid var(--line);padding:8px 20px;font-size:calc(13.5px*var(--fs))}
+.notice b{color:var(--ink)}
+header{padding:16px 20px 0;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+header h1{margin:0;font-size:calc(22px*var(--fs));font-weight:700;letter-spacing:-.01em}
+header p{margin:0;color:var(--mut);font-size:calc(13px*var(--fs))}
+nav{display:flex;align-items:flex-end;gap:8px;padding:12px 20px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav .tabs{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}nav .tabs::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:10px 14px;border-radius:8px 8px 0 0;color:var(--mut);text-decoration:none;font-weight:600;font-size:calc(14px*var(--fs));border:1px solid transparent;border-bottom:0}
+nav a.on{color:var(--ink);background:var(--panel);border-color:var(--line)}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+section.tab{display:none;padding:16px 20px 32px;max-width:1500px;margin:0 auto}
+section.tab.on{display:block}
+h2{font-size:calc(20px*var(--fs));margin:6px 0 10px}
+h3{font-size:calc(16px*var(--fs));margin:14px 0 6px}
+.mut{color:var(--mut)} .small{font-size:calc(13px*var(--fs))}
+select,button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit;font-size:calc(14px*var(--fs));cursor:pointer;min-height:40px}
+button.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+#tools{margin-left:auto;align-self:center;flex:none;display:flex;gap:6px;align-items:center;margin-bottom:6px}
+#tools button{min-height:36px;padding:6px 12px}#fsDn,#fsUp{min-width:44px;font-weight:700}.fsl{font-size:13px}
+@media (max-width:720px){nav{flex-wrap:wrap;padding:6px 6px 0;gap:4px}#tools{order:-1;width:100%;justify-content:flex-end;margin:0}#tools button{min-height:32px;padding:4px 10px}.fsl{display:none}nav .tabs{flex-basis:100%}}
+.chip{display:inline-block;font-size:calc(12.5px*var(--fs));font-weight:700;border-radius:999px;padding:1px 10px;margin:2px 6px 2px 0;border:1.5px solid currentColor;white-space:nowrap}
+.chip.per,.kw-per{color:var(--per)}.chip.cen,.kw-cen{color:var(--cen)}.chip.yes,.kw-yes{color:var(--yes)}.chip.no,.kw-no{color:var(--no)}.chip.oth{color:var(--mut)}
+.kw-per,.kw-cen,.kw-yes,.kw-no{font-weight:700}
+.legend2{width:100%;font-size:calc(13px*var(--fs));color:var(--mut)}
+table.dose tr.grp td{background:var(--panel2);font-weight:700;color:var(--mut);font-size:calc(13px*var(--fs))}
+td.col-per,th.col-per{background:var(--perbg)} td.col-cen,th.col-cen{background:var(--cenbg)}
+th.col-per{color:var(--per)} th.col-cen{color:var(--cen)}
+.box.k-per,.node.k-per{border-left:5px solid var(--per)}.box.k-cen,.node.k-cen{border-left:5px solid var(--cen)}.box.k-oth,.node.k-oth{border-left:5px solid var(--mut)}
+.expect.k-per{border-left-color:var(--per)}.expect.k-cen{border-left-color:var(--cen)}
+.vids{margin-top:6px;font-size:calc(13.5px*var(--fs))}.vids a{white-space:nowrap}.vids .vch{color:var(--mut);font-size:calc(12px*var(--fs))}
+button.sc-per.sel{border-color:var(--per);color:var(--per)}button.sc-cen.sel{border-color:var(--cen);color:var(--cen)}
+button.sel{border-color:var(--acc);color:var(--acc)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.controls label{color:var(--mut);font-size:calc(12px*var(--fs))}
+input[type=range]{flex:1 1 200px;accent-color:var(--acc)}
+.grid3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card>h4{font-size:calc(12px*var(--fs));margin:0;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--mut);font-weight:700;letter-spacing:.02em}
+.view{position:relative;height:340px}
+.view.chart{height:200px}
+.card canvas{display:block;width:100%;height:100%}
+.ovl{position:absolute;left:10px;bottom:8px;right:10px;font-size:calc(12px*var(--fs));color:var(--mut);pointer-events:none}
+.ovl span{margin-right:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.status{padding:10px 12px;border-top:1px solid var(--line);min-height:92px;font-size:calc(13.5px*var(--fs))}
+.status b{color:var(--acc)}
+.exc{color:var(--exc);font-weight:700}.inh{color:var(--inh);font-weight:700}
+.note{font-size:calc(12.5px*var(--fs));color:var(--mut);padding:8px 12px;border-top:1px solid var(--line)}
+.steps ol{margin:0;padding:10px 12px 10px 30px}
+.steps li{margin:3px 0;color:var(--mut)} .steps li.on{color:var(--ink);font-weight:700}
+.expect{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:calc(14px*var(--fs))}
+.result{font-weight:700}
+.ok{color:var(--exc)} .bad{color:var(--inh)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.box h3{margin-top:2px}
+.box ul{margin:6px 0;padding-left:20px}.box li{margin:3px 0}
+.tag{display:inline-block;font-size:calc(12px*var(--fs));border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
+.tag.w{color:var(--warn);border-color:var(--warn)} .tag.r{color:var(--inh);border-color:var(--inh)} .tag.g{color:var(--exc);border-color:var(--exc)}
+table{border-collapse:collapse;width:100%;font-size:calc(14px*var(--fs))}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:700;font-size:calc(13px*var(--fs))}
+.scroll{overflow-x:auto}
+/* telefonda tablolar kart düzeninde: her satır bir kart, sütun başlığı hücrenin üstünde */
+@media(max-width:720px){
+  .scroll{overflow-x:visible}
+  table.stack,table.stack tbody{display:block}
+  table.stack thead{display:none}
+  table.stack tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:var(--panel);overflow:hidden}
+  table.stack td{display:block;border:0;border-top:1px solid var(--line);padding:7px 12px}
+  table.stack td:first-child{border-top:0;font-weight:700;background:var(--panel2)}
+  table.stack td[data-label]:not(:first-child){position:relative;padding-left:calc(30% + 20px)}
+  table.stack td[data-label]:not(:first-child)::before{content:attr(data-label);position:absolute;left:12px;top:9px;width:30%;font-size:calc(11.5px*var(--fs));font-weight:700;color:var(--mut);line-height:1.3}
+  table.stack td.col-per::before{color:var(--per)!important}table.stack td.col-cen::before{color:var(--cen)!important}
+  table.stack tr.grp{border:0;background:none;margin:16px 0 6px}
+  table.stack tr.grp td{background:none;padding:0 2px}
+  table.stack td.vids a{white-space:normal}
+}
+.diverge{border:1px solid var(--warn);border-radius:12px;padding:10px 14px;background:rgba(255,181,71,.07)}
+.diverge b{color:var(--warn)}
+.tree-path{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tree-path button{font-size:calc(13px*var(--fs));min-height:34px;padding:5px 10px}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:900px}
+.node .q{font-size:calc(18px*var(--fs));font-weight:700;margin-bottom:6px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:left;padding:12px 14px;line-height:1.4}
+.opts button:hover{border-color:var(--acc)}
+.leaf dl{display:grid;grid-template-columns:9em 1fr;gap:6px 12px;margin:10px 0}
+.leaf dt{color:var(--mut);font-weight:700;font-size:calc(13px*var(--fs))}
+.leaf dd{margin:0}
+.minimap{margin-top:18px;font-size:calc(13px*var(--fs));color:var(--mut)}
+.minimap ul{list-style:none;padding-left:16px;margin:2px 0;border-left:1px dashed var(--line)}
+.minimap li{margin:2px 0}
+.minimap .cur{color:var(--acc);font-weight:700}
+.hints{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+.hints .view{height:300px}
+.qa{display:grid;gap:10px}
+.qa .box p{margin:4px 0}
+.qa .why{color:var(--mut);font-size:calc(13.5px*var(--fs))}
+@media(max-width:1100px){.grid3,.grid2,.hints{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){section.tab{padding:12px}.view{height:280px}.leaf dl{grid-template-columns:1fr}header h1{font-size:calc(19px*var(--fs))}}
+/* yan yana (kompakt) düzen: hasta, labirent ve gözler tek satırda */
+#t-simulator.compact .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#t-simulator.compact .grid3 .view{height:auto;aspect-ratio:1/1.15;max-height:360px}
+#t-simulator.compact .grid3 .card{border-radius:8px}
+#t-simulator.compact .grid3 .card>h4{font-size:calc(10.5px*var(--fs));padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+#t-simulator.compact .grid3 .ovl,#t-simulator.compact .grid3 .status{display:none}
+#cline{display:none}
+#t-simulator.compact #cline{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:calc(13.5px*var(--fs))}
+#cline .cl-row{margin:1px 0}
+#t-simulator.compact .h-long{display:none}
+.h-short{display:none}#t-simulator.compact .h-short{display:inline}
+@media(max-width:600px){section.tab{padding:10px 6px 24px}#t-simulator.compact .grid3{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="notice"><b>Dr. Can Berk Aşaroğlu</b> · Bakırköy Dr. Sadi Konuk Eğitim ve Araştırma Hastanesi, Kulak Burun Boğaz ve Baş Boyun Cerrahisi Anabilim Dalı<br><span class="mut">Eğitim amaçlıdır · Ticari amacı yoktur · Klinik karar ve hasta değerlendirmesinin yerine geçmez.</span></div>
+<header>
+  <h1>Vertigo: muayeneden tedaviye</h1>
+  <p>Kanal fiziği, testler, nistagmus ve tedavi aynı modelde · Kaynaklar: UpToDate, ClinicalKey (Cummings), GRACE-3, Bárány, AAO-HNS</p>
+  <div class="legend2 nopaint">Renkler: <span class="chip per">Periferik</span><span class="chip cen">Santral</span><span class="chip yes">Uygulanır / önerilir</span><span class="chip no">Uygulanmaz / önerilmez</span></div>
+</header>
+<nav id="nav">
+  <div class="tabs">
+  <a href="#simulator">BPPV simülatörü</a>
+  <a href="#ayirici">Santral mi periferik mi?</a>
+  <a href="#anamnez">Anamnez</a>
+  <a href="#algoritma">Algoritma ağacı</a>
+  <a href="#tedavi">Tedavi</a>
+  <a href="#kaynaklar">Kaynaklar</a>
+  </div>
+  <div id="tools"><span class="mut fsl">Yazı</span><button id="fsDn" type="button" aria-label="Yazıyı küçült" title="Yazıyı küçült">A−</button><button id="fsUp" type="button" aria-label="Yazıyı büyüt" title="Yazıyı büyüt">A+</button><button id="themeBtn" type="button">Karanlık mod</button></div>
+</nav>
+
+<!-- ================= SİMÜLATÖR ================= -->
+<section class="tab" id="t-simulator">
+  <div class="controls">
+    <label for="cond">Hastalık</label><select id="cond"></select>
+    <label for="proto">Test / manevra</label><select id="proto"></select>
+  </div>
+  <div class="controls">
+    <button id="play" class="pri">▶ Oynat</button>
+    <button id="keep" title="Partiküllerin mevcut yerinden devam eder: testi tekrarlamak (yorulma) ya da manevradan sonra kontrol testi için">↻ Durumu koruyarak çalıştır</button>
+    <button id="reset">Sıfırla</button>
+    <button id="layBtn" type="button" title="Hasta, labirent ve gözleri yan yana ya da alt alta göster">Yan yana</button>
+    <label for="speed">Hız</label><select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="10">10×</option></select>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Zaman">
+    <span id="clock" class="mut" style="font-variant-numeric:tabular-nums">0.0 sn</span>
+  </div>
+  <div class="expect" id="expect"></div>
+  <div class="grid3">
+    <div class="card"><h4><span class="h-long">1 · HASTA POZİSYONU</span><span class="h-short">Hasta</span></h4>
+      <div class="view"><canvas id="body3d"></canvas><div class="ovl"><span><span class="dot" style="background:#ff9f43"></span>sağ kulak</span><span><span class="dot" style="background:#54a0ff"></span>sol kulak</span><span>Yatay sürükleyerek döndürülebilir</span></div></div>
+      <div class="status" id="poseText"></div></div>
+    <div class="card"><h4 id="labTitle">2 · LABİRENT</h4>
+      <div class="view"><canvas id="lab3d"></canvas><div class="ovl"><span><span class="dot" style="background:#4cc2ff"></span>etkilenen kanal</span><span><span class="dot" style="background:#e0a100"></span>otokonya</span><span>↓ yerçekimi</span></div></div>
+      <div class="status" id="labText"></div></div>
+    <div class="card"><h4><span class="h-long">3 · GÖZLER (muayene edenin gözünden)</span><span class="h-short">Gözler (karşıdan)</span></h4>
+      <div class="view"><canvas id="eyes"></canvas></div>
+      <div class="status" id="eyeText"></div></div>
+  </div>
+  <div id="cline"><div class="cl-row" id="clPose"></div><div class="cl-row" id="clLab"></div><div class="cl-row" id="clEye"></div></div>
+  <div class="grid2">
+    <div class="card"><h4>NİSTAGMUS YAVAŞ FAZ HIZI – zaman içinde</h4>
+      <div class="view chart"><canvas id="chart"></canvas></div>
+      <div class="note"><span style="color:var(--cv)">╍</span> vertikal (+ yukarı vuran) · <span style="color:var(--ct)">━</span> torsiyonel (+ üst kutup hastanın sağ kulağına) · <span style="color:var(--ch)">━</span> horizontal (+ hastanın sağına) · gri çizgiler adım sınırları</div></div>
+    <div class="card steps"><h4>ADIMLAR</h4><ol id="steps"></ol>
+      <div class="note">Gözler hastanın karşısından çizilir: hastanın sağı ekranın solundadır. Torsiyon "üst kutup hangi kulağa vuruyor" diye yazılır.</div></div>
+  </div>
+  <div class="cols" style="margin-top:12px">
+    <div class="box"><h3>Model nasıl çalışıyor?</h3>
+      <ul class="small">
+        <li>Kanal geometrisi kafaya sabittir; her anda yerçekiminin kafaya göre yönü hesaplanır ve partiküller kanal yayı boyunca aşağı kayar. Başlamadan önce 3–5 sn yapışma (latans) vardır.</li>
+        <li>Partikül akımı endolenfi sürükler ve kupulayı saptırır. HC'de ampullaya doğru (ampullopetal) akım uyarır; AC ve PC'de ampulladan uzağa (ampullofugal) akım uyarır.</li>
+        <li>Nistagmusun yönü, uyarılan kanalın kendi uyarıcı dönüş eksenidir: her kanal başın tepesini kendi tarafına götüren dönüşle uyarılır (Cummings bl. 128, ilke 4; Ewald 1. yasa).</li>
+        <li>İnhibisyon, uyarının %40'ı kadar yanıt verir (Ewald 2. yasa). Hareket eden küme dağılır ve yanıt tekrarla yorulur.</li>
+      </ul></div>
+    <div class="box"><h3>Sınırlar</h3>
+      <ul class="small">
+        <li>Sayılar (şiddet, süre) eğitim amaçlıdır; klinik ölçüm değildir. Yön ve paternler literatürle karşılaştırılıp test edildi (112 kontrol).</li>
+        <li>Kupuladan kopma, ani pozisyon değişimine bağlı basit bir kuralla gösteriliyor. Gerçekte başarı %73–84 civarındadır (Kim 2012; Mandalà 2013), modelde her seferinde kopar.</li>
+        <li>Santral pozisyonel nistagmus fizikle simüle edilmez; klinik tarife göre çizilmiş bir paterndir.</li>
+        <li>Vannucchi yatışı 12 saattir; simülasyonda 4 dakikaya kısaltıldı.</li>
+        <li>Semont'ta ikinci salınım modelde 195°'dir (partikül atılması için); standart tarif 180°'dir.</li>
+        <li>Anterior kanalda modelin çizdiği torsiyonel bileşen vertikal kadar büyüktür; klinikte torsiyonun miktarı değişkendir. Modelde aynı taraf Epley de AC partiküllerini temizliyor; literatürde reverse Epley tarif edilir, bu yüzden simülatörde yalnız Yacovino var.</li>
+        <li>Apojeotropik supine roll'da baş çevrilirken kısa süreli ters yönlü geçici bir yanıt görülür; değerlendirmede pozisyon korunurken görülen nistagmusa bakın.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- ================= AYIRICI ================= -->
+<section class="tab" id="t-ayirici">
+  <h2>Santral mi, periferik mi?</h2>
+  <p class="mut">Akut vestibüler sendromda (saatler-günler süren sürekli vertigo, bulantı, yürüme güçlüğü) asıl soru: vestibüler nörit mi, posterior dolaşım inmesi mi? 50 yaş üstü AVS'de serebellar infarkt oranı %25'e kadar bildirilmiştir (UpToDate).</p>
+  <div class="hints">
+    <div class="card"><h4>HINTS DEMOSU · hastanın yüzü, muayene edenin gözünden</h4>
+      <div class="view"><canvas id="hcv"></canvas></div>
+      <div class="status" id="hText"></div></div>
+    <div class="box">
+      <h3>1. Senaryo</h3>
+      <div class="controls" id="hScen"></div>
+      <h3>2. Muayene</h3>
+      <div class="controls" id="hTest"></div>
+      <div class="controls" id="hOpt"></div>
+      <p class="small mut">HINTS üç bileşenden oluşur: baş impuls testi (Head Impulse), yön değiştiren nistagmus (Nystagmus), skew sapması (Test of Skew). Herhangi biri santral paternde ise inme lehinedir. HINTS-plus'ta yeni işitme kaybı (parmak sürtme testi) da santral kabul edilir, çünkü AICA infarktı labirenti de tutabilir.</p>
+      <div id="hVids"></div>
+    </div>
+  </div>
+  <h3>Bulgu bulgu karşılaştırma</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Bulgu</th><th class="col-per">Periferik (ör. vestibüler nörit)</th><th class="col-cen">Santral (ör. serebellum / beyin sapı inmesi)</th></tr></thead>
+    <tbody id="cmpTable"></tbody>
+  </table></div>
+  <h3>GRACE-3'e göre acil yaklaşım</h3>
+  <div class="cols">
+    <div class="box"><h3>Nistagmus var</h3><ul class="small">
+      <li>Eğitimli hekim HINTS yapar; parmak sürtme ile işitme bakılır.</li>
+      <li>HINTS'in herhangi bir bileşeni santral ya da belirsizse MRI.</li>
+      <li>Eğitimli muayene edende 101 hastalık seride inme için duyarlılık %100, özgüllük %96 (UpToDate).</li></ul></div>
+    <div class="box"><h3>Nistagmus yok</h3><ul class="small">
+      <li>HINTS uygulanmaz.</li>
+      <li>Yürüme ve gövde instabilitesinin şiddetine bakılır: desteksiz yürüyemeyen hasta santral lehinedir.</li></ul></div>
+    <div class="box"><h3>Görüntüleme</h3><ul class="small">
+      <li>İnmeyi dışlamak için BT kullanılmaz.</li>
+      <li>MRI-DWI ilk 24–48 saatte küçük infarktı kaçırabilir; şüphe sürüyorsa tekrarlanır (UpToDate).</li>
+      <li>Tetiklenen epizodik vertigoda (BPPV) rutin BT/MRI yapılmaz.</li></ul></div>
+  </div>
+  <h3>Pozisyonel nistagmus: BPPV mi, santral mi?</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Özellik</th><th class="col-per">BPPV (periferik)</th><th class="col-cen">Santral pozisyonel</th></tr></thead>
+    <tbody id="posTable">
+      <tr><td>Latans</td><td>Birkaç saniye</td><td>Yok</td></tr>
+      <tr><td>Süre</td><td>Kısa (PC &lt;1 dk); HC'de daha uzun olabilir</td><td>Pozisyon korundukça sürer</td></tr>
+      <tr><td>Yorulma</td><td>Tekrarla azalır</td><td>Azalmaz</td></tr>
+      <tr><td>Yön</td><td>Uyarılan kanalın düzleminde (PC: yukarı-torsiyonel)</td><td>Sıklıkla saf aşağı vuran, torsiyonsuz; fiksasyonla baskılanmaz</td></tr>
+      <tr><td>Simülatörde</td><td><a href="#simulator" data-sim="PC-R">PC-BPPV'yi aç</a> · <a href="#simulator" data-sim="AC-R">AC-BPPV'yi aç</a></td><td><a href="#simulator" data-sim="CEN">Santral paterni aç</a></td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ================= ANAMNEZ ================= -->
+<section class="tab" id="t-anamnez">
+  <h2>Hastaya ne sorulmalı?</h2>
+  <p class="mut">GRACE-3 ve TiTrATE yaklaşımı: "baş dönmesinin türü" (dönme mi, sersemlik mi) güvenilir değildir. Tanıyı <b>zamanlama</b> ve <b>tetikleyici</b> yönlendirir, ardından hedefe yönelik muayene yapılır.</p>
+  <div class="qa" id="qa"></div>
+</section>
+
+<!-- ================= ALGORİTMA ================= -->
+<section class="tab" id="t-algoritma">
+  <h2>Tanı ve tedavi algoritması</h2>
+  <p class="mut">Seçenekleri tıklayarak ilerleyin. Her yaprakta tanı, yapılacak test ve tedavi var; BPPV yapraklarından simülatöre geçebilirsiniz.</p>
+  <div class="tree-path" id="tPath"></div>
+  <div id="tNode"></div>
+  <div class="minimap" id="tMap"></div>
+</section>
+
+<!-- ================= TEDAVİ ================= -->
+<section class="tab" id="t-tedavi">
+  <h2>Hastalığa göre tedavi</h2>
+  <div id="treatBody"></div>
+</section>
+
+<!-- ================= KAYNAKLAR ================= -->
+<section class="tab" id="t-kaynaklar">
+  <h2>Kaynaklar</h2>
+  <div class="box" style="margin-bottom:12px"><h3>Videolar (YouTube, İngilizce)</h3>
+    <p class="small mut">Bu ders kapsamında üretilmedi; YouTube'da hekim, üniversite hastanesi ve fizyoterapi kanallarından seçildi. Başlıklar ve kanallar Aralık 2026'da doğrulandı. Yeni sekmede açılır.</p>
+    <div class="cols" id="vidList"></div></div>
+  <div class="cols">
+    <div class="box"><h3>Taranan kaynaklar</h3><ul class="small">
+      <li><b>UpToDate</b> (kurumsal erişim): Benign paroxysmal positional vertigo; Evaluation of the patient with vertigo; Treatment of vertigo; Vestibular neuritis; Meniere disease (özet ve öneriler); Vestibular migraine (özet ve öneriler). Tablolar görsel olduğu için alınamadı.</li>
+      <li><b>ClinicalKey</b>: Cummings Otolaryngology, bölüm 128 "Principles of applied vestibular physiology", ilke 1–8.</li>
+      <li><b>PubMed</b>: kılavuz, kriter ve RKÇ künyeleri doğrulandı; özetler okundu.</li>
+      <li><b>SBÜ kütüphanesi kullanılamadı</b>: katalog araması kullanıcı adı, şifre ve kod isteyen girişe yönlendirdi.</li></ul></div>
+    <div class="box"><h3>Yalnızca özeti okunanlar</h3><ul class="small">
+      <li>Bárány BPPV tanı kriterleri (2015) ve AAO-HNS BPPV kılavuzu (2017): tam metin PMC'de yok.</li>
+      <li>Kim 2012, Mandalà 2013, Yacovino 2009, BEMED 2016, Bárány VM kriterleri 2022: özet.</li>
+      <li>Kanal bazlı nistagmus tanımları UpToDate ve Cummings'ten alındı.</li></ul></div>
+  </div>
+  <h3>Künyeler</h3>
+  <ol id="refs" class="small"></ol>
+  <p class="small mut">Metinler kaynakların kendi cümleleri değildir; özetlenip yeniden yazılmıştır. UpToDate ve ClinicalKey'den tablo ya da şekil kopyalanmadı.</p>
+</section>
+
+<script src="vestib.js"></script>
+<script src="lesson-data.js"></script>
+<script>
+{
+// ================= ORTAK =================
+const $ = (id) => document.getElementById(id);
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+window.__css = css;
+// tema: açık varsayılan, sağ üstteki düğmeyle karanlık
+function setMode(m) {
+  document.documentElement.dataset.mode = m;
+  try { localStorage.setItem('vdmode', m); } catch (e) {}
+  $('themeBtn').textContent = m === 'dark' ? 'Açık mod' : 'Karanlık mod';
+  window.dispatchEvent(new CustomEvent('modechange'));
+}
+const FS = [0.9, 1, 1.15, 1.3, 1.5];
+function setFs(d) {
+  const cur = +getComputedStyle(document.documentElement).getPropertyValue('--fs') || 1;
+  let i = FS.findIndex((v) => Math.abs(v - cur) < 0.01); if (i < 0) i = 1;
+  i = Math.max(0, Math.min(FS.length - 1, i + d));
+  document.documentElement.style.setProperty('--fs', FS[i]);
+  try { localStorage.setItem('vdfs', FS[i]); } catch (e) {}
+  $('fsDn').disabled = i === 0; $('fsUp').disabled = i === FS.length - 1;
+  window.dispatchEvent(new Event('resize'));
+}
+$('fsDn').addEventListener('click', () => setFs(-1)); $('fsUp').addEventListener('click', () => setFs(1)); setFs(0);
+$('themeBtn').addEventListener('click', () => setMode(document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark'));
+$('themeBtn').textContent = document.documentElement.dataset.mode === 'dark' ? 'Açık mod' : 'Karanlık mod';
+// anahtar kelime boyama: periferik / santral / uygulanır / uygulanmaz
+const KW = /(^|[^\p{L}])(?:([Pp]eriferik\p{L}*)|([Ss]antral\p{L}*)|(önerilmez|önerilmiyor|kullanılmaz|kullanılmamalı|kullanmıyor|yapılmaz|yapılmamalı|uygulanmaz|uygulanmamalı|gerekmez|temizlemez|atmaz|ilk basamak değildir)|(önerilir|öneriyor|tercih edilir|yapılır|uygulanır|uygulanabilir|kullanılır|temizler|düşünülür|düşünülebilir|makul))(?!\p{L})/gu;
+const KWC = ['', '', 'kw-per', 'kw-cen', 'kw-no', 'kw-yes'];
+function paint(root) {
+  if (!root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest('script,style,select,canvas,.kw-per,.kw-cen,.kw-yes,.kw-no,.chip,.nopaint') ? 2 : 1) });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    const t = n.nodeValue; KW.lastIndex = 0; if (!KW.test(t)) continue;
+    KW.lastIndex = 0; const f = document.createDocumentFragment(); let last = 0, m;
+    while ((m = KW.exec(t))) {
+      const st = m.index + m[1].length; // eski Safari'de lookbehind yok: önekle eşleşip atla
+      f.append(t.slice(last, st));
+      const sp = document.createElement('span'); sp.className = KWC[[2, 3, 4, 5].find((i) => m[i])]; sp.textContent = m[0].slice(m[1].length); f.append(sp);
+      last = st + sp.textContent.length;
+    }
+    f.append(t.slice(last)); n.replaceWith(f);
+  }
+}
+window.__paint = paint;
+// ================= VİDEOLAR (YouTube, İngilizce; başlık ve kanal Aralık 2026'da doğrulandı) =================
+const VID = {
+  dh_fq: ['wgWOmuB1VFY', 'Dix-Hallpike ile BPPV tanısı', 'Fauquier ENT'],
+  dh_pj: ['7ePecb9azS4', 'Pozitif Dix-Hallpike: nistagmus görüntüsü', 'Peter Johns'],
+  dh_em: ['Ey7TlLJUErY', 'Dix-Hallpike uygulaması (50 sn)', 'EM:RAP'],
+  sr_tx: ['g_7gQF8XMCY', 'Sağ HC kanalolitiazis: supine roll', 'Michael Teixido MD'],
+  sr_pj: ['VRjRTnIw9YE', 'Horizontal kanal BPPV: tanı', 'Peter Johns'],
+  bl_bt: ['DhAOdlz-1DM', 'Bow and lean testi', 'Boys Town Hospital'],
+  bl_ba: ['e0RePZPpVeI', 'Sağ HC kupulolitiazis: bow and lean', 'Balancing Act Resources'],
+  ep_fq: ['VmCItD9nDfY', 'Epley, sağ ve sol (Dix-Hallpike ile taraf)', 'Fauquier ENT'],
+  ep_pj: ['LxD-lgqix-s', 'Dix-Hallpike ve Epley, ayrıntılı anlatım', 'Peter Johns'],
+  ep_ba: ['XZwMOVdwIq8', 'Sağ PC BPPV: hastada Epley', 'Balancing Act Resources'],
+  se_R: ['A72UjulJSzE', 'Semont, sağ', 'Michigan Medicine'],
+  se_L: ['z2KUrQoZ-sU', 'Semont, sol', 'Michigan Medicine'],
+  le_R: ['FtLtpHbRSoE', 'Barbekü (Lempert), sağ HC', 'Michigan Medicine'],
+  le_L: ['nkBoOCBmOXE', 'Barbekü (Lempert), sol HC', 'Michigan Medicine'],
+  le_fq: ['mwTmM6uF5yA', 'Lempert (barbekü) manevrası', 'Fauquier ENT'],
+  gu_fq: ['N7LOSV-9DYE', 'Gufoni: geotropik ve apojeotropik', 'Fauquier ENT'],
+  gu_R: ['DgKaWSuvpRs', 'Gufoni, sağ HC kanalolitiazis', 'Michael Teixido MD'],
+  gu_L: ['3VfgHZtgx_s', 'Gufoni, sol HC kanalolitiazis', 'Michael Teixido MD'],
+  va_R: ['zAE-qn1Y6GY', 'Zorunlu uzamış pozisyon, sağ geotropik HC', 'BPPV Made Easy'],
+  va_L: ['OMughzij0-w', 'Zorunlu uzamış pozisyon, sol geotropik HC', 'BPPV Made Easy'],
+  ya_fq: ['qw1QciZWfP0', 'Derin baş sarkıtma (Yacovino)', 'Fauquier ENT'],
+  ya_ep: ['r5-eTTo1Gb0', 'Anterior kanal için derin baş sarkıtma', 'EducatedPT'],
+  ac_pj: ['2TAYDp3vVTU', 'Anterior kanal BPPV', 'Peter Johns'],
+  ac_ba: ['srPhcPGgImM', 'Anterior kanal BPPV nistagmusu', 'Balancing Act Resources'],
+  hi_pj: ['1q-VTKPweuk', 'HINTS muayenesi', 'Peter Johns'],
+  hi_mm: ['VwmrjYuvqtQ', 'HINTS muayenesinin yapılışı', 'Medmastery'],
+  hit_pj: ['Wh2ojfgbC3I', 'Pozitif baş impuls testi (sola)', 'Peter Johns'],
+  sk_pj: ['zgqCXef-qPs', 'Pozitif skew testi', 'Peter Johns'],
+  sk_fq: ['CdnQNUarZr8', 'Skew testi', 'Fauquier ENT'],
+  db_mo: ['fAZ_Nr2s4Ss', 'Aşağı vuran nistagmus örneği (pozisyonel değil)', 'Moran CORE'],
+  cn_fq: ['k9M9Th3mXe4', 'İnme ve vestibüler nöritte nistagmus tipleri', 'Fauquier ENT'],
+};
+const vlink = (k) => { const [id, t, ch] = VID[k]; return `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">${t}</a> <span class="vch">(${ch})</span>`; };
+const vbox = (keys) => keys.length ? `<div class="vids nopaint"><b>Video:</b> ${keys.map(vlink).join(' · ')}</div>` : '';
+// protokol → videolar (a = taraf)
+function protoVids(p, a, condKey) {
+  const S = (k) => (VID[k + '_' + a] ? [k + '_' + a] : []);
+  switch (p) {
+    case 'dixHallpike': return condKey === 'AC' ? ['ac_ba', 'ac_pj', 'dh_fq'] : condKey === 'CEN' ? ['cn_fq', 'db_mo'] : ['dh_fq', 'dh_pj', 'dh_em'];
+    case 'supineRoll': return ['sr_tx', 'sr_pj'];
+    case 'bowLean': return ['bl_bt', 'bl_ba'];
+    case 'epley': return a === 'R' ? ['ep_fq', 'ep_ba', 'ep_pj'] : ['ep_fq', 'ep_pj'];
+    case 'semont': return S('se').length ? S('se') : ['se_R', 'se_L'];
+    case 'lempert': return [...(S('le').length ? S('le') : ['le_R', 'le_L']), 'le_fq'];
+    case 'gufoniGeo': return ['gu_fq', ...(S('gu').length ? S('gu') : ['gu_R', 'gu_L'])];
+    case 'gufoniApo': return ['gu_fq'];
+    case 'vannucchi': return S('va').length ? S('va') : ['va_R', 'va_L'];
+    case 'yacovino': return ['ya_fq', 'ya_ep', 'ac_pj'];
+    case 'centralHang': return ['db_mo', 'cn_fq'];
+    default: return [];
+  }
+}
+window.__vids = (p, a, ck) => vbox(protoVids(p, a, ck));
+window.__vbox = vbox;
+const TABS = ['simulator', 'ayirici', 'anamnez', 'algoritma', 'tedavi', 'kaynaklar'];
+function route() {
+  const h = location.hash.slice(1); const cur = TABS.includes(h) ? h : 'simulator';
+  for (const t of TABS) $('t-' + t).classList.toggle('on', t === cur);
+  document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  window.dispatchEvent(new CustomEvent('tabshown', { detail: cur }));
+}
+addEventListener('hashchange', route);
+window.__route = route;
+
+// ================= KAYNAKLAR =================
+const REFS = {
+  grace: ['Edlow JA, ve ark. Guidelines for reasonable and appropriate care in the emergency department 3 (GRACE-3): Acute dizziness and vertigo in the emergency department. Acad Emerg Med 2023;30(5):442–486.', '10.1111/acem.14728'],
+  aao: ['Bhattacharyya N, ve ark. Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update). Otolaryngol Head Neck Surg 2017;156(3 suppl):S1–S47.', '10.1177/0194599816689667'],
+  bppvc: ['von Brevern M, ve ark. Benign paroxysmal positional vertigo: Diagnostic criteria. J Vestib Res 2015;25(3-4):105–117.', '10.3233/VES-150553'],
+  auvp: ['Strupp M, ve ark. Acute unilateral vestibulopathy/vestibular neuritis: Diagnostic criteria. J Vestib Res 2022;32(5):389–406.', '10.3233/VES-220201'],
+  vasc: ['Kim JS, ve ark. Vascular vertigo and dizziness: Diagnostic criteria. J Vestib Res 2022;32(3):205–222.', '10.3233/VES-210169'],
+  mdc: ['Lopez-Escamez JA, ve ark. Diagnostic criteria for Menière\'s disease. J Vestib Res 2015;25(1):1–7.', '10.3233/VES-150549'],
+  mdg: ['Basura GJ, ve ark. Clinical Practice Guideline: Ménière\'s Disease. Otolaryngol Head Neck Surg 2020;162(2 suppl):S1–S55.', '10.1177/0194599820909438'],
+  bemed: ['Adrion C, ve ark. Efficacy and safety of betahistine treatment in patients with Meniere\'s disease: primary results of a long term, multicentre, double blind, randomised, placebo controlled, dose defining trial (BEMED trial). BMJ 2016;352:h6816.', '10.1136/bmj.h6816'],
+  vm: ['Lempert T, ve ark. Vestibular migraine: Diagnostic criteria. J Vestib Res 2022;32(1):1–6.', '10.3233/VES-201644'],
+  bog: ['Bogdanova A, ve ark. Corticosteroids in patients with vestibular neuritis: An updated meta-analysis. Acta Neurol Scand 2022;146(5):429–439.', '10.1111/ane.13676'],
+  oli: ['Oliveira J E Silva L, ve ark. Corticosteroids for patients with vestibular neuritis: An evidence synthesis for guidelines for reasonable and appropriate care in the emergency department. Acad Emerg Med 2023;30(5):531–540.', '10.1111/acem.14583'],
+  kim12: ['Kim JS, ve ark. Randomized clinical trial for apogeotropic horizontal canal benign paroxysmal positional vertigo. Neurology 2012;78(3):159–166.', '10.1212/WNL.0b013e31823fcd26'],
+  mand: ['Mandalà M, ve ark. Double-blind randomized trial on the efficacy of the Gufoni maneuver for treatment of lateral canal BPPV. Laryngoscope 2013;123(7):1782–1786.', '10.1002/lary.23918'],
+  yac: ['Yacovino DA, Hain TC, Gualtieri F. New therapeutic maneuver for anterior canal benign paroxysmal positional vertigo. J Neurol 2009;256(11):1851–1855.', '10.1007/s00415-009-5208-1'],
+  cum: ['Carey JP, Della Santina CC. Principles of applied vestibular physiology. Cummings Otolaryngology, bölüm 128 (ClinicalKey).', null],
+  utd: ['UpToDate konuları: BPPV; Evaluation of the patient with vertigo; Treatment of vertigo; Vestibular neuritis; Meniere disease; Vestibular migraine (erişim 14 Aralık 2026).', null],
+};
+const refKeys = Object.keys(REFS);
+const cite = (...ks) => ks.map((k) => `<a href="#kaynaklar" title="${REFS[k][0].replace(/"/g, '&quot;')}">[${refKeys.indexOf(k) + 1}]</a>`).join('');
+$('refs').innerHTML = refKeys.map((k) => `<li>${REFS[k][0]}${REFS[k][1] ? ` <a href="https://doi.org/${REFS[k][1]}" target="_blank" rel="noopener">doi:${REFS[k][1]}</a>` : ''}</li>`).join('');
+
+// ================= KARŞILAŞTIRMA TABLOSU =================
+const CMP = [
+  ['Spontan nistagmus', 'Horizontal-torsiyonel, tek yönlü, sağlam tarafa vurur; sağlam tarafa bakınca artar (Alexander yasası)', 'Bakış yönüyle yön değiştirir; saf vertikal ya da saf torsiyonel olabilir'],
+  ['Fiksasyon', 'Fiksasyonla azalır', 'Fiksasyonla baskılanmaz'],
+  ['Baş impuls testi', 'Lezyon tarafına anormal: düzeltici sakkad', 'Genellikle normal (AVS bağlamında tehlike işareti)'],
+  ['Skew sapması', 'Yok', 'Olabilir: alternan örtmede vertikal düzeltme hareketi'],
+  ['Yürüme', 'Dengesizlik var ama genellikle yürüyebilir', 'Ağır gövde ataksisi: desteksiz oturamaz ya da yürüyemez'],
+  ['İşitme', 'Vestibüler nöritte yeni işitme kaybı yok (tanı kriteri)', 'Yeni işitme kaybı AICA infarktını düşündürebilir (HINTS-plus)'],
+  ['Diğer nörolojik bulgu', 'Yok', 'Diplopi, dizartri, disfaji, duyu ya da motor kayıp gibi bulgular olabilir'],
+];
+$('cmpTable').innerHTML = CMP.map((r) => `<tr>${r.map((c, i) => `<td class="${['', 'col-per', 'col-cen'][i]}">${c}</td>`).join('')}</tr>`).join('');
+for (const tr of $('posTable').rows) { tr.cells[1].classList.add('col-per'); tr.cells[2].classList.add('col-cen'); }
+
+// ================= ANAMNEZ =================
+const QA = [
+  ['Ne zaman başladı, ne kadar sürüyor? Sürekli mi, atak atak mı?', 'Zamanlama ana ayırıcıdır. Saniyeler: BPPV, vestibüler paroksizm. Dakikalar-saatler: Ménière (20 dk–12 sa), vestibüler migren (5 dk–72 sa), TIA. Günler boyunca sürekli: vestibüler nörit ya da inme (akut vestibüler sendrom).', ['grace', 'mdc', 'vm', 'auvp']],
+  ['Ne tetikliyor? Yatağa yatma, yatakta dönme, yukarı bakma? Ayağa kalkma? Kendiliğinden mi?', 'Baş pozisyonuyla tetiklenen kısa ataklar BPPV\'yi düşündürür. Yalnızca ayağa kalkınca olması ortostatik hipotansiyonu düşündürür. Tetikleyicisiz ataklar Ménière, vestibüler migren ya da TIA ile uyumludur.', ['grace', 'aao']],
+  ['Kulakta işitme kaybı, çınlama, dolgunluk var mı? Ataklarla dalgalanıyor mu?', 'Ataklarla dalgalanan tek taraflı kulak belirtileri Ménière\'yi düşündürür. Akut sürekli vertigoyla birlikte yeni işitme kaybı AICA infarktı açısından santral kabul edilir (HINTS-plus).', ['mdc', 'grace']],
+  ['Çift görme, konuşma ya da yutma güçlüğü, uyuşma, güçsüzlük, yürüyememe, ani şiddetli baş ağrısı var mı?', 'Herhangi biri santral nedeni, özellikle posterior dolaşım iskemisini düşündürür: acil nörolojik değerlendirme ve görüntüleme.', ['grace', 'vasc']],
+  ['Migren öyküsü var mı? Ataklarda baş ağrısı, ışık-ses hassasiyeti, görsel aura oluyor mu?', 'Vestibüler migren tanısı migren öyküsüne ve vestibüler ataklarla migren belirtileri arasındaki zamansal ilişkiye dayanır; tanıya özgü test yoktur.', ['vm']],
+  ['Hipertansiyon, diyabet, sigara, atriyal fibrilasyon, önceki inme ya da TIA var mı?', 'Vasküler risk faktörleri inme olasılığını artırır: 1–2 risk faktörüyle 2 yılda %8, ≥3 ile %14 inme riski bildirilmiştir (UpToDate). Yeni başlayan epizodik vertigoda TIA açısından BTA/MRA düşünülür (GRACE-3).', ['grace', 'utd']],
+  ['Daha önce benzer atak oldu mu? Kaç kez?', 'BPPV sık nükseder: 1 yılda %18, 5 yılda ~%33–35 (UpToDate). Ménière tanısı için en az iki atak gerekir.', ['utd', 'mdc']],
+  ['Kullandığı ilaçlar, yeni başlanan ilaç var mı?', 'Vestibüler süpresanların uzun kullanımı santral kompanzasyonu geciktirir; 48–72 saatte kesilmeleri önerilir (UpToDate).', ['utd']],
+  ['Kaygı, düşme korkusu, günlük işlevde kısıtlanma var mı?', 'Vertigo hastalarında psikiyatrik komorbidite %40\'ın üzerinde bildirilmiştir; rehabilitasyon planını etkiler (UpToDate).', ['utd']],
+];
+$('qa').innerHTML = QA.map(([q, w, c], i) => `<div class="box"><p><b>${i + 1}. ${q}</b></p><p class="why">${w} ${cite(...c)}</p></div>`).join('');
+
+// ================= TEDAVİ =================
+const T = [
+  ['t-bppv', 'BPPV', `
+    <p>Tanı pozisyon testleriyle konur; görüntüleme ve vestibüler test rutin yapılmaz. Dix-Hallpike negatif ya da horizontal nistagmus verirse supine roll yapılır ${cite('aao')}.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Kanal</th><th>Manevra</th><th>Kanıt</th><th>Simülatör</th><th>Video</th></tr></thead><tbody>
+    <tr><td>Posterior</td><td>Epley ya da Semont (eşdeğer)</td><td>Tek seans ~%85 ${cite('utd', 'aao')}</td><td><a href="#simulator" data-sim="PC-R" data-p="m0">Epley</a> · <a href="#simulator" data-sim="PC-R" data-p="m1">Semont</a></td><td class="vids nopaint">${["ep_fq", "se_R", "se_L"].map(vlink).join("<br>")}</td></tr>
+    <tr><td>Horizontal, geotropik</td><td>Lempert (barbekü 360°, 2–4 kez), Gufoni (sağlam tarafa yatış, yüz yere, 2 dk), Vannucchi (sağlam kulak aşağı 12 sa; 1 sa'lik kısa form ~%70)</td><td>Gufoni çift kör RKÇ: 24 sa %83.8 vs sham ~%10 ${cite('mand')}</td><td><a href="#simulator" data-sim="HCgeo-R" data-p="m0">Lempert</a> · <a href="#simulator" data-sim="HCgeo-R" data-p="m1">Gufoni</a> · <a href="#simulator" data-sim="HCgeo-R" data-p="m2">Vannucchi</a></td><td class="vids nopaint">${["le_R", "le_L", "gu_fq", "va_R"].map(vlink).join("<br>")}</td></tr>
+    <tr><td>Horizontal, apojeotropik</td><td>Gufoni (etkilenen tarafa yatış, yüz yukarı) ya da baş sallama (oturur, baş 30° öne, 15 sn); modifiye Semont önerenler de var</td><td>RKÇ ilk gün: Gufoni %73, baş sallama %62, sham %35 ${cite('kim12')}</td><td><a href="#simulator" data-sim="HCapo-R" data-p="m0">Gufoni → dönüşüm</a></td><td class="vids nopaint">${["gu_fq"].map(vlink).join("<br>")}</td></tr>
+    <tr><td>Anterior</td><td>En iyi manevra belirsiz. Yacovino (derin baş sarkıtma → baş öne → oturur), PC manevraları, reverse Epley</td><td>Küçük seriler: Yacovino 13 hasta; reverse Epley 4 hastanın 2'si ${cite('yac', 'utd')}</td><td><a href="#simulator" data-sim="AC-R" data-p="m0">Yacovino</a></td><td class="vids nopaint">${["ya_fq", "ya_ep", "ac_ba"].map(vlink).join("<br>")}</td></tr>
+    </tbody></table></div>
+    <ul>
+      <li>Manevra sonrası postüral kısıtlama önerilmez; rutin ilaç önerilmez ${cite('aao')}.</li>
+      <li>Bir ay içinde yeniden değerlendirilir; yanıt yoksa tanı ve taraf yeniden gözden geçirilir ${cite('aao')}.</li>
+      <li>Nüks: 1 yılda %18, 3 yılda %30. 60 yaş üstü nükste D vitamini bakılır; eksiklikte replasman yıllık nüksü azaltır (RR 0.76) ${cite('utd')}.</li>
+      <li>Refrakter olgularda posterior kanal oklüzyonu bir seçenektir ${cite('utd')}.</li>
+    </ul>`],
+  ['t-vn', 'Vestibüler nörit (akut tek taraflı vestibülopati)', `
+    <p>Kriter: en az 24 saat süren akut sürekli vertigo, tek taraflı periferik vestibüler bulgu, santral bulgu ya da yeni işitme kaybı yok ${cite('auvp')}.</p>
+    <ul>
+      <li>Vestibüler süpresan (antihistaminik, gerekirse antiemetik) yalnızca 24–48 saat (Grade 2C) ${cite('utd')}.</li>
+      <li>Erken vestibüler rehabilitasyon (Grade 2B) ${cite('utd')}.</li>
+      <li>Nörit sonrası aynı tarafta PC-BPPV gelişebilir (~%21); posterior kanalın siniri genellikle korunur ${cite('cum')}.</li>
+    </ul>
+    <div class="diverge"><b>Kaynaklar ayrışıyor: steroid</b>
+      <ul class="small">
+        <li>UpToDate: artık steroid ya da antiviral kullanmıyor ${cite('utd')}.</li>
+        <li>GRACE-3: kısa süreli steroid "düşünülebilir" ${cite('grace')}.</li>
+        <li>Meta-analiz: akut fazda iyi sonuç OR 3.1, NNT 6; yan etki NNH 4; kanıt düşük kaliteli ${cite('bog')}.</li>
+        <li>GRACE-3 kanıt sentezi: kalorik iyileşme artıyor (RR 2.81, düşük kesinlik), klinik fayda belirsiz ${cite('oli')}.</li>
+      </ul></div>`],
+  ['t-stroke', 'İnme / posterior dolaşım iskemisi', `
+    <ul>
+      <li>HINTS'te santral bulgu, yeni işitme kaybı, ağır gövde ataksisi ya da nörolojik bulgu: acil MRI-DWI ve nöroloji değerlendirmesi ${cite('grace')}.</li>
+      <li>BT inmeyi dışlamak için kullanılmaz ${cite('grace')}. Erken DWI negatifliği inmeyi dışlamaz ${cite('utd')}.</li>
+      <li>Yeni başlayan spontan epizodik vertigoda TIA aranır; BTA ya da MRA düşünülür ${cite('grace', 'vasc')}.</li>
+    </ul>`],
+  ['t-md', 'Ménière hastalığı', `
+    <p>Kesin tanı: 20 dk–12 sa süren en az iki spontan vertigo atağı, odyometride düşük-orta frekans sensörinöral kayıp ve dalgalanan kulak belirtileri ${cite('mdc')}. Değerlendirmede odyometri yapılır; görüntüleme alternatif nedenleri dışlamak için çoğu olguda uygundur ${cite('utd')}.</p>
+    <ol>
+      <li>Herkese: tuz, kafein ve alkol kısıtlaması, kişisel tetikleyicilerden kaçınma (Grade 2C) ${cite('utd', 'mdg')}.</li>
+      <li>Ataklar sürerse: betahistin (UpToDate, Grade 2C); alternatif diüretik ${cite('utd')}.</li>
+      <li>Atak sırasında kurtarma: benzodiazepin (Grade 2C) ${cite('utd')}.</li>
+      <li>Ataklar arası dengesizlik: vestibüler rehabilitasyon ${cite('utd')}.</li>
+      <li>Refrakter: tanıyı yeniden değerlendir; oral ya da intratimpanik glukokortikoid (Grade 2C); sonra işitmeyi koruyan nonablatif işlemler; en son ablatif işlemler (vertigoda daha etkili, işitme kaybı riski yüksek) ${cite('utd')}.</li>
+    </ol>
+    <div class="diverge"><b>Kaynaklar ayrışıyor: betahistin</b>
+      <p class="small">UpToDate betahistini öneriyor (Grade 2C). BEMED RKÇ'de (221 hasta, 9 ay) 2×24 mg ve 3×48 mg betahistin atak sıklığını plasebodan farklı azaltmadı; tüm gruplarda ataklar azaldı ${cite('bemed')}.</p></div>`],
+  ['t-vm', 'Vestibüler migren', `
+    <p>Tanı: 5 dk–72 sa süren orta-şiddetli vestibüler ataklar, migren öyküsü, ataklarla migren belirtileri arasında zamansal ilişki, başka nedenle açıklanamama ${cite('vm')}.</p>
+    <ul>
+      <li>Akut atak: vestibüler süpresanlar (antihistaminik, antiemetik, benzodiazepin) triptana tercih edilir (Grade 2C); baş ağrısı eşlik ediyorsa triptan makul ${cite('utd')}.</li>
+      <li>Profilaksi (ayda 3–6+ atak ya da akut tedavi yetersiz, Grade 2B): propranolol/metoprolol, topiramat/valproat/lamotrijin, venlafaksin/amitriptilin ${cite('utd')}.</li>
+      <li>Yeni başlangıç, nörolojik bulgu ya da inme risk faktörü varsa TIA/inme için görüntüleme; belirgin işitme belirtisinde odyometri ${cite('utd')}.</li>
+    </ul>`],
+  ['t-sym', 'Semptomatik tedavi (tüm nedenler)', `
+    <ul>
+      <li>İlk tercih antihistaminikler (meklizin, dimenhidrinat); alternatif benzodiazepin; ağır kusmada fenotiyazin ya da ondansetron ${cite('utd')}.</li>
+      <li>48–72 saatte kesilir: uzun kullanım santral kompanzasyonu geciktirir ${cite('utd')}.</li>
+      <li>Vestibüler rehabilitasyon: periferik nedenlerde Grade 2B, santral nedenlerde Grade 2C ${cite('utd')}.</li>
+    </ul>
+    <h4>Doz, sıklık ve etki başlangıcı (erişkin ve adölesan, gerektiğinde)</h4>
+    <div class="scroll"><table class="stack dose"><thead><tr><th>İlaç</th><th>Doz</th><th>Sıklık · günlük üst sınır</th><th>Etki başlangıcı · süre</th></tr></thead><tbody>
+    <tr class="grp"><td colspan="4">Ağızdan · 1. kuşak antihistaminik (ilk tercih)</td></tr>
+    <tr><td>Meklizin</td><td>12.5–50 mg</td><td>6–12 saatte bir · en çok 100 mg/gün</td><td>~1 sa · ~24 sa sürer</td></tr>
+    <tr><td>Dimenhidrinat</td><td>50 mg</td><td>4–6 saatte bir</td><td>15–30 dk · 4–6 sa sürer</td></tr>
+    <tr><td>Difenhidramin</td><td>25–50 mg</td><td>4–6 saatte bir · en çok 200–300 mg/gün</td><td>Başlangıç kaynakta yok; serum tepe ~2 sa</td></tr>
+    <tr class="grp"><td colspan="4">Ağızdan · benzodiazepin (alternatif; en fazla 2–3 gün)</td></tr>
+    <tr><td>Diazepam</td><td>1–5 mg</td><td>12 saatte bir</td><td>~30 dk (sedasyon) · uzun etkili</td></tr>
+    <tr><td>Lorazepam</td><td>1–2 mg</td><td>8 saatte bir</td><td>20–30 dk · kısa-orta etkili</td></tr>
+    <tr><td>Klonazepam</td><td>0.25–0.5 mg</td><td>8–12 saatte bir</td><td>20–40 dk · orta-uzun etkili</td></tr>
+    <tr><td>Alprazolam</td><td>0.5 mg (hızlı salımlı)</td><td>8 saatte bir</td><td>Kaynakta yok</td></tr>
+    <tr class="grp"><td colspan="4">Ağızdan · antiemetik (belirgin bulantı-kusmada)</td></tr>
+    <tr><td>Metoklopramid</td><td>5–10 mg</td><td>6 saatte bir</td><td>30–60 dk · 1–2 sa sürer</td></tr>
+    <tr><td>Ondansetron</td><td>4 mg</td><td>8–12 saatte bir</td><td>~30 dk</td></tr>
+    <tr><td>Proklorperazin</td><td>5–10 mg</td><td>6 saatte bir</td><td>30–40 dk · 3–4 sa sürer</td></tr>
+    <tr><td>Prometazin</td><td>12.5–25 mg</td><td>4–6 saatte bir</td><td>~20 dk · genellikle 4–6 sa (12 saate kadar)</td></tr>
+    <tr class="grp"><td colspan="4">Parenteral · acil serviste</td></tr>
+    <tr><td>Dimenhidrinat</td><td>50 mg IV</td><td>Tek doz</td><td>IV hemen · IM 20–30 dk</td></tr>
+    <tr><td>Difenhidramin</td><td>10–50 mg IV</td><td>Tek doz</td><td>Kaynakta yok</td></tr>
+    <tr><td>Metoklopramid</td><td>10 mg IV</td><td>Tek doz</td><td>IV 1–3 dk · IM 10–15 dk</td></tr>
+    <tr><td>Ondansetron</td><td>4–8 mg IV</td><td>Tek doz</td><td>~30 dk</td></tr>
+    <tr><td>Proklorperazin</td><td>2.5–10 mg IV</td><td>Tek doz</td><td>IM 10–20 dk; IV tepe antiemetik etki 30–60 dk</td></tr>
+    <tr><td>Prometazin</td><td>12.5–25 mg IM ya da IV</td><td>Tek doz</td><td>IV ~5 dk · IM ~20 dk</td></tr>
+    </tbody></table></div>
+    <ul class="small">
+      <li>Dozlar böbrek işlevi normal, sıvı kaybı olmayan erişkin ve adölesan içindir. Yaşlıda ve organ yetmezliğinde doz azaltılabilir.</li>
+      <li>Gebelikte tercih edilen ilaç meklizindir.</li>
+      <li>Antiemetiklerle, özellikle parenteral kullanımda, nadir QT uzaması ve torsades bildirilmiştir: bilinen uzun QT, hipokalemi ya da hipomagnezemide kaçınılır. Fenotiyazinler ve metoklopramid ekstrapiramidal yan etki (akatizi, distoni) yapabilir.</li>
+      <li>Prometazin damar dışına kaçarsa doku hasarı yapar: IV verirken dikkat. IV yol yoksa IM verilebilir; prometazin dışındakilerde IM, enjeksiyon ağrısı nedeniyle tercih edilmez.</li>
+      <li>Kaynak: UpToDate, "Treatment of vertigo" (Medications for acute vertigo tablosu) ve ilgili ilaç monografları (etki başlangıcı ve süre). Türkiye'deki ruhsat ve piyasa durumu kontrol edilmedi.</li>
+    </ul>`],
+];
+const TK = { 't-bppv': 'per', 't-vn': 'per', 't-stroke': 'cen', 't-md': 'per', 't-vm': 'oth', 't-sym': 'oth' };
+const CHIP = { per: '<span class="chip per">Periferik</span>', cen: '<span class="chip cen">Santral</span>', oth: '' };
+$('treatBody').innerHTML = T.map(([id, h, b]) => `<div class="box k-${TK[id]}" id="${id}" style="margin-bottom:12px"><h3>${CHIP[TK[id]]}${h}</h3>${b}</div>`).join('');
+
+// ================= ALGORİTMA AĞACI =================
+const TREE = {
+  start: { q: 'Baş dönmesi hangi zaman paternine uyuyor?', why: 'GRACE-3: belirtinin türü değil, zamanlaması ve tetikleyicisi yol gösterir.', opts: [
+    ['Akut sürekli: saatlerdir-günlerdir devam ediyor; bulantı, kusma, yürüme güçlüğü (akut vestibüler sendrom)', 'avs'],
+    ['Tetiklenen ataklar: baş pozisyonuyla başlayan, saniyeler-1 dakika süren', 'tevs'],
+    ['Spontan ataklar: tetikleyicisiz, dakikalar-saatler süren', 'sevs']] },
+  avs: { q: 'Spontan nistagmus var mı?', why: 'Fiksasyonu engelleyerek bakılır (Frenzel). HINTS yalnızca nistagmusu olan hastada anlamlıdır.', opts: [['Var', 'avsN'], ['Yok', 'avsNo']] },
+  avsN: { q: 'HINTS ve işitme (parmak sürtme) sonucu?', why: 'Eğitimli muayene eden tarafından yapılmalı (GRACE-3).', opts: [
+    ['Hepsi periferik: baş impuls testi anormal, tek yönlü horizontal-torsiyonel nistagmus, skew yok, yeni işitme kaybı yok', 'vn'],
+    ['En az biri santral: baş impuls testi normal, yön değiştiren nistagmus, skew var ya da yeni işitme kaybı', 'stroke'],
+    ['Emin değilim / muayene yapılamadı', 'stroke']] },
+  avsNo: { q: 'Yürüme ve gövde dengesi?', opts: [['Desteksiz oturamıyor ya da yürüyemiyor', 'stroke'], ['Yürüyebiliyor, başka nörolojik bulgu yok', 'avsMild']] },
+  tevs: { q: 'Dix-Hallpike sonucu (iki taraf da yapılır)?', opts: [
+    ['Yukarı vuran + torsiyonel, latanslı, 1 dakikadan kısa', 'pc'],
+    ['Negatif ya da horizontal nistagmus', 'roll'],
+    ['Aşağı vuran nistagmus', 'down'],
+    ['Belirti yalnızca ayağa kalkınca oluyor, yatarken ya da dönerken olmuyor', 'ortho']] },
+  roll: { q: 'Supine roll testi sonucu?', opts: [['Geotropik (yere doğru vuran)', 'hcgeo'], ['Apojeotropik (yukarıdaki kulağa vuran)', 'hcapo'], ['Negatif', 'neg']] },
+  down: { q: 'Aşağı vuran nistagmusun özellikleri?', opts: [
+    ['Torsiyonel bileşen var, latanslı, kısa süren, tekrarla yorulan', 'ac'],
+    ['Latanssız, pozisyon korundukça süren, yorulmayan, torsiyonsuz ya da başka nörolojik bulgu var', 'cpn']] },
+  sevs: { q: 'Atak süresi ve eşlik eden belirtiler?', opts: [
+    ['Saniyeler, günde çok kez, hep aynı şekilde', 'vp'],
+    ['20 dakika–12 saat; tek kulakta dolgunluk, çınlama, dalgalanan işitme', 'md'],
+    ['5 dakika–72 saat; migren öyküsü, ataklarda baş ağrısı, ışık hassasiyeti ya da aura', 'vmig'],
+    ['Dakikalar; yeni başlangıç, vasküler risk faktörü ya da eşlik eden nörolojik belirti', 'tia']] },
+  vn: { leaf: 1, dx: 'Vestibüler nörit (akut tek taraflı vestibülopati)', test: 'Klinik tanı; HINTS tümüyle periferikse görüntüleme ilk basamak değildir (GRACE-3). Yeni işitme kaybı varsa tanı vestibüler nörit değildir; santral kabul edilir.', tx: 'Süpresan 24–48 sa, erken vestibüler rehabilitasyon. Steroid konusunda kaynaklar ayrışıyor.', link: 't-vn', ref: ['auvp', 'grace', 'utd'] },
+  stroke: { leaf: 1, danger: 1, dx: 'İnme / posterior dolaşım iskemisi dışlanmalı', test: 'Acil MRI-DWI (BT değil). Erken DWI negatifse ve şüphe sürüyorsa tekrar.', tx: 'Acil nöroloji / inme ekibi değerlendirmesi.', link: 't-stroke', ref: ['grace', 'vasc', 'utd'] },
+  avsMild: { leaf: 1, dx: 'Nistagmussuz, yürüyebilen AVS', test: 'Santral neden olasılığı daha düşük, ama tam nörolojik muayene şart; yeni bulgu gelişirse görüntüleme.', tx: 'Neden aranır; belirtiye yönelik kısa süreli tedavi.', link: 't-sym', ref: ['grace'] },
+  pc: { leaf: 1, dx: 'Posterior kanal BPPV (alttaki kulak)', test: 'Tanı Dix-Hallpike ile konur; görüntüleme gerekmez.', tx: 'Epley ya da Semont; postüral kısıtlama ve rutin ilaç yok.', sim: 'PC-R', link: 't-bppv', ref: ['aao', 'bppvc'] },
+  hcgeo: { leaf: 1, dx: 'Horizontal kanal BPPV, geotropik', test: 'Taraf: nistagmusun daha güçlü olduğu aşağıdaki kulak. Bow-and-lean yardımcı.', tx: 'Lempert, Gufoni ya da Vannucchi.', sim: 'HCgeo-R', link: 't-bppv', ref: ['utd', 'mand'] },
+  hcapo: { leaf: 1, dx: 'Horizontal kanal BPPV, apojeotropik', test: 'Taraf: nistagmusun daha zayıf olduğu aşağıdaki kulak (sağlam kulak aşağıdayken daha güçlü).', tx: 'Gufoni (etkilenen tarafa yatış, yüz yukarı) ya da baş sallama; geotropiğe dönerse geotropik manevra.', sim: 'HCapo-R', link: 't-bppv', ref: ['kim12', 'utd'] },
+  ac: { leaf: 1, dx: 'Anterior kanal BPPV', test: 'Torsiyon etkilenen kulağa vurur; santral pozisyonel nistagmustan dikkatle ayrılmalı.', tx: 'Yacovino ya da PC manevraları; kanıt sınırlı.', sim: 'AC-R', link: 't-bppv', ref: ['yac', 'utd'] },
+  cpn: { leaf: 1, danger: 1, dx: 'Santral pozisyonel nistagmus', test: 'Nörolojik muayene ve MRI (arka çukur).', tx: 'Nedene yönelik; nöroloji.', sim: 'CEN', link: 't-stroke', ref: ['utd'] },
+  ortho: { leaf: 1, dx: 'Ortostatik hipotansiyon olasılığı', test: 'Yatarken ve ayakta kan basıncı ölçümü; ilaçlar gözden geçirilir.', tx: 'Nedene yönelik.', ref: ['utd'] },
+  neg: { leaf: 1, dx: 'Pozisyon testleri negatif', test: 'Ayırıcı tanı: vestibüler migren, vestibüler paroksizm, santral pozisyonel nistagmus. Bir ay içinde yeniden değerlendir.', tx: 'Tanıya göre.', ref: ['aao', 'utd'] },
+  vp: { leaf: 1, dx: 'Vestibüler paroksizm olasılığı', test: 'Kısa, stereotipik, sık ataklar.', tx: 'Karbamazepin denemesi.', ref: ['utd'] },
+  md: { leaf: 1, dx: 'Ménière hastalığı', test: 'Odyometri: düşük-orta frekans SNİK. Alternatif nedenler için görüntüleme çoğu olguda uygun.', tx: 'Diyet ve yaşam tarzı → betahistin ya da diüretik → refrakterde steroid ve işlemler.', link: 't-md', ref: ['mdc', 'mdg', 'utd'] },
+  vmig: { leaf: 1, dx: 'Vestibüler migren', test: 'Klinik tanı; özgül test yok. Atipik ya da yeni başlangıçta alternatifler dışlanır.', tx: 'Akut: süpresan; sık atakta profilaksi.', link: 't-vm', ref: ['vm', 'utd'] },
+  tia: { leaf: 1, danger: 1, dx: 'TIA (vertebrobaziler) dışlanmalı', test: 'MRI ve damar görüntüleme (BTA ya da MRA).', tx: 'Acil nöroloji; inme önleme.', link: 't-stroke', ref: ['grace', 'vasc'] },
+};
+const LK = { vn: 'per', stroke: 'cen', avsMild: 'oth', pc: 'per', hcgeo: 'per', hcapo: 'per', ac: 'per', cpn: 'cen', ortho: 'oth', neg: 'oth', vp: 'per', md: 'per', vmig: 'oth', tia: 'cen' };
+let tPath = ['start'];
+function renderTree() {
+  const id = tPath[tPath.length - 1], n = TREE[id];
+  $('tPath').innerHTML = tPath.map((p, i) => `<button data-i="${i}" class="${i === tPath.length - 1 ? 'sel' : ''}">${i === 0 ? 'Başlangıç' : (TREE[p].dx || TREE[p].q).slice(0, 38) + ((TREE[p].dx || TREE[p].q).length > 38 ? '…' : '')}</button>`).join('<span class="mut">›</span>');
+  if (n.leaf) {
+    $('tNode').innerHTML = `<div class="node leaf k-${LK[id]}"><div class="q">${CHIP[LK[id]]}${n.dx}</div><dl>
+      <dt class="nopaint">Ne yapılır?</dt><dd>${n.test}</dd><dt>Tedavi</dt><dd>${n.tx}</dd><dt>Kaynak</dt><dd>${cite(...n.ref)}</dd></dl>
+      <div class="controls">${n.sim ? `<button class="pri" data-sim="${n.sim}">Simülatörde göster</button>` : ''}${n.link ? `<button data-go="${n.link}">Tedavi ayrıntısı</button>` : ''}<button data-i="0">Baştan başla</button></div></div>`;
+  } else {
+    $('tNode').innerHTML = `<div class="node"><div class="q">${n.q}</div>${n.why ? `<div class="mut small">${n.why}</div>` : ''}<div class="opts">${n.opts.map(([t, to]) => `<button data-to="${to}">${t}</button>`).join('')}</div></div>`;
+  }
+  const seen = new Set();
+  const mm = (k) => { if (seen.has(k)) return ''; seen.add(k); const x = TREE[k]; const lab = x.dx || x.q; return `<li><span class="${tPath.includes(k) ? 'cur' : ''}">${lab}</span>${x.opts ? `<ul>${x.opts.map(([, to]) => mm(to)).join('')}</ul>` : ''}</li>`; };
+  $('tMap').innerHTML = '<b>Ağacın tamamı</b><ul>' + mm('start') + '</ul>';
+  paint($('t-algoritma'));
+}
+$('t-algoritma').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.to) { tPath.push(b.dataset.to); renderTree(); }
+  else if (b.dataset.i !== undefined) { tPath = tPath.slice(0, +b.dataset.i + 1); renderTree(); }
+  else if (b.dataset.go) { location.hash = 'tedavi'; setTimeout(() => $(b.dataset.go).scrollIntoView({ behavior: 'smooth' }), 60); }
+});
+renderTree();
+
+// simülatöre geçiş bağlantıları (data-sim, isteğe bağlı data-p)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-sim]'); if (!a) return;
+  e.preventDefault();
+  window.__simPreset = { id: a.dataset.sim, p: a.dataset.p || 't0' };
+  if (location.hash === '#simulator') window.dispatchEvent(new CustomEvent('tabshown', { detail: 'simulator' })); else location.hash = 'simulator';
+});
+
+// ================= HINTS DEMOSU (2D) =================
+const hcv = $('hcv'), hg = hcv.getContext('2d');
+const H = { scen: 'per', test: 'hit', opt: 'R', t0: performance.now() };
+const SCEN = [['per', 'Sağ vestibüler nörit'], ['cen', 'Sol serebellar inme']];
+const TESTS = [['hit', 'Baş impuls'], ['nys', 'Bakış yönünde nistagmus'], ['skew', 'Alternan örtme (skew)']];
+const OPTS = { hit: [['R', 'Başı hızla sağa'], ['L', 'Başı hızla sola']], nys: [['L', 'Sola bakış'], ['C', 'Ortaya bakış'], ['R', 'Sağa bakış']], skew: [['go', 'Örtmeyi başlat']] };
+function hButtons() {
+  $('hScen').innerHTML = SCEN.map(([k, l]) => `<button data-s="${k}" class="sc-${k} ${H.scen === k ? 'sel' : ''}">${l}</button>`).join('');
+  $('hTest').innerHTML = TESTS.map(([k, l]) => `<button data-t="${k}" class="${H.test === k ? 'sel' : ''}">${l}</button>`).join('');
+  $('hOpt').innerHTML = OPTS[H.test].map(([k, l]) => `<button data-o="${k}" class="${H.opt === k ? 'sel' : ''}">${l}</button>`).join('');
+  hDesc();
+}
+$('t-ayirici').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) H.scen = b.dataset.s;
+  if (b.dataset.t) { H.test = b.dataset.t; H.opt = OPTS[H.test][H.test === 'nys' ? 1 : 0][0]; }
+  if (b.dataset.o) H.opt = b.dataset.o;
+  H.t0 = performance.now(); hButtons();
+});
+function hDesc() {
+  const per = H.scen === 'per'; let t = '';
+  if (H.test === 'hit') {
+    const bad = per && H.opt === 'R';
+    t = bad ? '<b>Anormal (periferik):</b> baş sağa çevrilince gözler başla birlikte kayar, hedefi kaçırır; ardından sola doğru <b>düzeltici sakkad</b> gelir. Sağ VOR kaybı.'
+      : `<b>Normal:</b> gözler hedefte kalır, düzeltici sakkad yok.${per ? ' Sağlam tarafa çevirmede beklenen bulgu.' : ' Akut vestibüler sendromlu hastada normal baş impuls testi <b>santral</b> lehinedir.'}`;
+  } else if (H.test === 'nys') {
+    t = per ? '<b>Tek yönlü:</b> her bakış yönünde sola (sağlam tarafa) vuran horizontal-torsiyonel nistagmus; sola bakınca artar, sağa bakınca azalır (Alexander yasası). Periferik.'
+      : '<b>Yön değiştiren (bakışla uyarılan):</b> sağa bakınca sağa, sola bakınca sola vurur. Santral.';
+  } else t = per ? '<b>Skew yok:</b> örtü bir gözden diğerine geçerken vertikal düzeltme hareketi olmaz.' : '<b>Skew var</b> (örnek: sağ göz yukarıda, hipertropi; sapmanın yönü lezyona göre değişir). Örtü sağ gözden kalkınca sağ göz aşağı, sol gözden kalkınca sol göz yukarı düzeltme yapar. Santral.';
+  $('hText').innerHTML = t; paint($('hText'));
+}
+function hState(t) { // göz pozisyonu (hasta çerçevesi: +x hastanın sağı, +y yukarı), baş yaw (+ hastanın sağına), örtü
+  const per = H.scen === 'per'; let head = 0, ex = 0, eyR = 0, eyL = 0, cover = null;
+  if (H.test === 'hit') {
+    const c = t % 2.6, dir = H.opt === 'R' ? 1 : -1, amp = 18;
+    const u = c < 0.6 ? 0 : c < 0.75 ? (c - 0.6) / 0.15 : c < 1.9 ? 1 : c < 2.4 ? 1 - (c - 1.9) / 0.5 : 0;
+    head = dir * amp * u;
+    const fail = per && dir === 1;
+    if (!fail) ex = -head; // VOR: göz başın tersine
+    else ex = c < 0.85 ? 0 : c < 0.9 ? -head * (c - 0.85) / 0.05 : -head; // sakkad gecikmeli
+    if (c >= 1.9) ex = -head;
+  } else if (H.test === 'nys') {
+    const gaze = { L: -14, C: 0, R: 14 }[H.opt];
+    let beat = 0, a = 0; // beat: hızlı faz yönü (+ sağ)
+    if (per) { beat = -1; a = { L: 1, C: 0.6, R: 0.25 }[H.opt]; } else { beat = H.opt === 'C' ? 0 : H.opt === 'R' ? 1 : -1; a = H.opt === 'C' ? 0 : 0.7; }
+    const f = 2.2, ph = (t * f) % 1;
+    ex = gaze + beat * a * 4 * (ph < 0.88 ? -(ph / 0.88) + 0.5 : ((ph - 0.88) / 0.12) - 0.5);
+  } else {
+    const c = t % 2.4; cover = c < 1.2 ? 'R' : 'L';
+    if (!per) { // sağ hipertropi: örtü altındaki göz sapar; örtü kalkınca o göz hedefe düzeltme yapar
+      const k = Math.min(1, (c % 1.2) / 0.15);
+      if (cover === 'R') { eyR = 4; eyL = -4 * (1 - k); } else { eyL = -4; eyR = 4 * (1 - k); }
+    }
+  }
+  return { head, ex, eyR, eyL, cover };
+}
+function hDraw(now) {
+  const d = devicePixelRatio, w = hcv.clientWidth, h = hcv.clientHeight;
+  if (hcv.width !== Math.round(w * d)) { hcv.width = Math.round(w * d); hcv.height = Math.round(h * d); }
+  hg.setTransform(d, 0, 0, d, 0, 0); hg.clearRect(0, 0, w, h);
+  const s = hState((now - H.t0) / 1000), fw = Math.min(w * 0.3, h * 0.6), cx = w / 2 - s.head * fw * 0.012, cy = h * 0.52;
+  hg.fillStyle = '#e8c1a0'; hg.beginPath(); hg.ellipse(cx, cy, fw, h * 0.44, 0, 0, Math.PI * 2); hg.fill();
+  hg.fillStyle = '#2d2420'; hg.beginPath(); hg.ellipse(cx, cy - h * 0.33, fw * 0.97, h * 0.13, 0, Math.PI, 0); hg.fill();
+  hg.fillStyle = '#c9a084'; hg.beginPath(); hg.moveTo(cx, cy - 4); hg.lineTo(cx - 10, cy + 34); hg.lineTo(cx + 10, cy + 34); hg.fill();
+  const r = Math.min(fw * 0.27, h * 0.12);
+  [['R', cx - fw * 0.4, s.eyR], ['L', cx + fw * 0.4, s.eyL]].forEach(([side, x, vy]) => {
+    const y = cy - h * 0.08;
+    hg.fillStyle = '#fbfbf8'; hg.beginPath(); hg.ellipse(x, y, r * 1.4, r * 0.9, 0, 0, Math.PI * 2); hg.fill();
+    hg.save(); hg.beginPath(); hg.ellipse(x, y, r * 1.4, r * 0.9, 0, 0, Math.PI * 2); hg.clip();
+    const ix = x - s.ex * r * 0.045, iy = y - vy * r * 0.09;
+    hg.fillStyle = '#3f7a52'; hg.beginPath(); hg.arc(ix, iy, r * 0.6, 0, Math.PI * 2); hg.fill();
+    hg.fillStyle = '#0b0b0b'; hg.beginPath(); hg.arc(ix, iy, r * 0.25, 0, Math.PI * 2); hg.fill();
+    hg.restore();
+    if (s.cover === side) { hg.fillStyle = 'rgba(40,52,66,.96)'; hg.beginPath(); hg.roundRect(x - r * 1.8, y - r * 1.4, r * 3.6, r * 2.8, 10); hg.fill(); }
+    hg.fillStyle = '#3a2a20'; hg.font = '600 12px -apple-system,sans-serif'; hg.textAlign = 'center'; hg.fillText(side === 'R' ? 'sağ göz' : 'sol göz', x, y + r * 1.6);
+  });
+  // hedef (muayene edenin burnu)
+  hg.fillStyle = css('--acc'); hg.beginPath(); hg.arc(w / 2, 14, 5, 0, Math.PI * 2); hg.fill(); hg.fillStyle = css('--mut'); hg.font = '11px -apple-system,sans-serif'; hg.textAlign = 'center'; hg.fillText('hedef', w / 2, 32);
+  if ($('t-ayirici').classList.contains('on')) requestAnimationFrame(hDraw);
+}
+window.addEventListener('tabshown', (e) => { if (e.detail === 'ayirici') { H.t0 = performance.now(); requestAnimationFrame(hDraw); } });
+const VGRP = [['Posterior kanal', ['dh_fq', 'dh_pj', 'dh_em', 'ep_fq', 'ep_ba', 'ep_pj', 'se_R', 'se_L']], ['Horizontal kanal', ['sr_tx', 'sr_pj', 'bl_bt', 'bl_ba', 'le_R', 'le_L', 'le_fq', 'gu_fq', 'gu_R', 'gu_L', 'va_R', 'va_L']], ['Anterior kanal', ['ac_ba', 'ac_pj', 'ya_fq', 'ya_ep']], ['HINTS ve santral bulgular', ['hi_pj', 'hi_mm', 'hit_pj', 'sk_pj', 'sk_fq', 'cn_fq', 'db_mo']]];
+$('vidList').innerHTML = VGRP.map(([h, ks]) => `<div class="nopaint"><h4>${h}</h4><ul class="small vids">${ks.map((k) => `<li>${vlink(k)}</li>`).join('')}</ul></div>`).join('');
+$('hVids').innerHTML = vbox(['hi_pj', 'hi_mm', 'hit_pj', 'sk_pj', 'sk_fq']);
+hButtons();
+for (const id of ['t-ayirici', 't-anamnez', 't-tedavi', 't-kaynaklar', 'nav']) paint($(id));
+// kart düzeni için her hücreye sütun başlığını yaz
+document.querySelectorAll('table.stack').forEach((t) => {
+  const ths = [...t.tHead.rows[0].cells], hs = ths.map((c) => c.textContent.trim());
+  for (const tb of t.tBodies) for (const tr of tb.rows) if (tr.cells.length > 1) [...tr.cells].forEach((td, i) => {
+    td.dataset.label = hs[i] || '';
+    for (const k of ['col-per', 'col-cen']) if (ths[i] && ths[i].classList.contains(k)) td.classList.add(k);
+  });
+});
+route();
+}
+</script>
+
+<script type="module">
+import * as THREE from './vendor/three/three.module.js';
+import { OrbitControls } from './vendor/three/OrbitControls.js';
+const V = window.Vestib, { CONDITIONS } = window.LessonData;
+const $ = (id) => document.getElementById(id);
+const CANAL_TR = { HC: 'Horizontal', PC: 'Posterior', AC: 'Anterior' };
+
+// ---------- menüler (lesson-data.js tablosundan) ----------
+const groups = [...new Set(CONDITIONS.map((c) => c.grup))];
+$('cond').innerHTML = groups.map((g) => `<optgroup label="${g}">${CONDITIONS.filter((c) => c.grup === g).map((c) => `<option value="${c.id}">${c.label}</option>`).join('')}</optgroup>`).join('');
+const curCond = () => CONDITIONS.find((c) => c.id === $('cond').value);
+function fillProto(sel) {
+  const C = curCond();
+  $('proto').innerHTML = `<optgroup label="Tanı testleri">${C.tests.map((t, i) => `<option value="t${i}">${t.label}</option>`).join('')}</optgroup>` +
+    (C.treat.length ? `<optgroup label="Tedavi manevraları">${C.treat.map((t, i) => `<option value="m${i}">${t.label}</option>`).join('')}</optgroup>` : '');
+  if (sel) $('proto').value = sel;
+}
+const curProto = () => { const C = curCond(), v = $('proto').value; return v[0] === 't' ? { kind: 'test', ...C.tests[+v.slice(1)] } : { kind: 'treat', ...C.treat[+v.slice(1)] }; };
+
+// ---------- koordinat dönüşümü: model (x ileri, y sol, z yukarı) -> three (x sağ, y yukarı, z ileri) ----------
+const T3 = (a) => new THREE.Vector3(-a[1], a[2], a[0]);
+function mat3(R) {
+  const P = [[0,-1,0],[0,0,1],[1,0,0]], PT = [[0,0,1],[-1,0,0],[0,1,0]];
+  const M = V.mmul(V.mmul(P, R), PT), m = new THREE.Matrix4();
+  m.set(M[0][0],M[0][1],M[0][2],0, M[1][0],M[1][1],M[1][2],0, M[2][0],M[2][1],M[2][2],0, 0,0,0,1);
+  return m;
+}
+
+// ---------- simülasyon ----------
+let state = null, run = null, labKey = '', prevEnd = null;
+const cloneS = (S) => ({ ...S, parts: S.parts.map((p) => ({ ...p })) });
+// keepState: seçim değiştiyse önceki çalıştırmanın bittiği yerden, değişmediyse bu çalıştırmanın sonundan devam
+function compute(keepState, fromChange) {
+  const C = curCond(), pr = curProto();
+  const steps = V.PROTOCOLS[pr.p](pr.a);
+  if (keepState) {
+    const base = run && run.fromChange && prevEnd ? prevEnd : state;
+    state = base && base.cond === C.cond ? cloneS(base) : V.createState(C.cond);
+  } else {
+    prevEnd = fromChange && state && state.cond === C.cond ? cloneS(state) : null;
+    state = V.createState(C.cond);
+  }
+  const tl = V.timeline(steps), dt = 0.02, S = state, series = [];
+  for (let t = 0; t <= tl.total; t += dt) {
+    const { pose, seg } = V.poseAt(tl, t);
+    const r = V.step(S, pose, dt);
+    series.push({ t, seg, pose, ...r, th: S.parts.map((p) => (p.out ? null : p.th)), stuck: S.parts.filter((p) => p.stuck && !p.out).length });
+  }
+  run = { tl, series, dt, C, pr, keep: !!keepState, fromChange: !keepState && !!fromChange };
+  // ardışık aynı etiketli adımları tek satırda göster
+  const lis = []; run.segLi = tl.segs.map((s) => { if (!lis.length || lis[lis.length - 1] !== s.label) lis.push(s.label); return lis.length - 1; });
+  $('steps').innerHTML = lis.map((l) => `<li>${l}</li>`).join('');
+  const ex = pr.kind === 'test' ? pr.expect : pr.ev;
+  $('expect').className = 'expect ' + (C.scripted ? 'k-cen' : 'k-per');
+  $('expect').innerHTML = `<b>${pr.kind === 'test' ? 'Beklenen bulgu' : 'Manevra ve kanıt'}:</b> ${ex}` +
+    (C.scripted ? '<br><span class="small" style="color:var(--warn)">Bu mod fizik simülasyonu değildir: klinik tarife göre çizilmiş bir paterndir. Labirent normaldir.</span>' : '') +
+    (keepState ? '<br><span class="small mut">Partiküller önceki çalıştırmadaki yerlerinden devam ediyor.</span>' : '') +
+    '<br><span class="small result" id="result"></span>' + window.__vids(pr.p, pr.a, C.key);
+  window.__paint($('expect'));
+  tSim = 0; buildLab(); drawChart();
+}
+
+// ---------- 1) vücut sahnesi ----------
+function makeRenderer(canvas) { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); return r; }
+const bodyR = makeRenderer($('body3d')), bodyScene = new THREE.Scene();
+const bodyCam = new THREE.PerspectiveCamera(38, 1, 0.05, 50); bodyCam.position.set(1.75, 0.85, 0.35);
+const orbit = new OrbitControls(bodyCam, $('body3d')); orbit.target.set(0, 0.22, -0.3); orbit.update();
+// telefonda dikey kaydırma sayfayı kaydırsın, yatay sürükleme sahneyi döndürsün
+$('body3d').style.touchAction = 'pan-y'; orbit.enableZoom = !matchMedia('(pointer: coarse)').matches;
+bodyScene.add(new THREE.HemisphereLight(0xdfefff, 0x223344, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(2, 3, 2); bodyScene.add(sun);
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, ...o });
+const table = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.06, 1.58), mat(0x3b4a5a)); const legMat = mat(0x2b3641); table.position.set(0, -0.03, 0.26); bodyScene.add(table);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), mat(0x131a21)); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.75; bodyScene.add(floor);
+function sceneColors() {
+  const dark = document.documentElement.dataset.mode === 'dark';
+  floor.material.color.set(dark ? 0x131a21 : 0xdde3ea); if (window.__pMat) { window.__pMat.color.set(dark ? 0xfff7d6 : 0xe0a100); window.__pMat.emissive.set(dark ? 0x665c33 : 0x3a2a00); } table.material.color.set(dark ? 0x3b4a5a : 0x8796a6); legMat.color.set(dark ? 0x2b3641 : 0x6f7d8c);
+}
+sceneColors();
+const legGeo = new THREE.BoxGeometry(0.05, 0.72, 0.05);
+for (const [x, z] of [[-0.27,-0.45],[0.27,-0.45],[-0.27,0.97],[0.27,0.97]]) { const l = new THREE.Mesh(legGeo, legMat); l.position.set(x, -0.39, z); bodyScene.add(l); }
+for (const sx of [-0.09, 0.09]) { const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.75, 6, 12), mat(0x3d5a80)); leg.rotation.x = Math.PI / 2; leg.position.set(sx, 0.07, 0.48); bodyScene.add(leg); }
+const torsoG = new THREE.Group(); bodyScene.add(torsoG);
+const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.3, 6, 16), mat(0x5c7aa6)); torso.position.y = 0.29; torso.scale.set(1.2, 1, 0.62); torsoG.add(torso);
+for (const sx of [-0.23, 0.23]) { const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.32, 4, 10), mat(0x5c7aa6)); arm.position.set(sx * 0.9, 0.31, 0.0); torsoG.add(arm); }
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.1, 12), mat(0xe0b899)); neck.position.y = 0.6; torsoG.add(neck);
+const headG = new THREE.Group(); bodyScene.add(headG);
+const skin = mat(0xe8c1a0);
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 32, 24), skin); head.scale.set(1.0, 1.15, 1.12); headG.add(head);
+const hair = new THREE.Mesh(new THREE.SphereGeometry(0.115, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), mat(0x2d2420)); hair.rotation.x = -0.55; hair.position.set(0, 0.012, -0.012); headG.add(hair);
+const nose = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.055, 12), skin); nose.rotation.x = Math.PI / 2; nose.position.set(0, -0.005, 0.125); headG.add(nose);
+for (const sx of [-0.038, 0.038]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 8), mat(0x111111)); e.position.set(sx, 0.03, 0.098); headG.add(e); }
+const earR = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), mat(0xff9f43)); earR.scale.set(0.45, 1, 0.8); earR.position.set(0.105, 0, 0); headG.add(earR);
+const earL = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), mat(0x54a0ff)); earL.scale.set(0.45, 1, 0.8); earL.position.set(-0.105, 0, 0); headG.add(earL);
+function placeBody(pose) {
+  const Rb = V.mmul(V.mmul(V.Rx(pose.tilt || 0), V.Ry(-(pose.pitch || 0))), V.Rz(pose.roll || 0));
+  const Rh = V.headMatrix(pose), hip = [0, 0, 0.06];
+  torsoG.matrixAutoUpdate = false; const mb = mat3(Rb); mb.setPosition(T3(hip)); torsoG.matrix.copy(mb);
+  const neckTop = V.v.add(hip, V.mvec(Rb, [0, 0, 0.6]));
+  const headC = V.v.add(neckTop, V.mvec(Rh, [-0.01, 0, 0.11]));
+  headG.matrixAutoUpdate = false; const mh = mat3(Rh); mh.setPosition(T3(headC)); headG.matrix.copy(mh);
+}
+
+// ---------- 2) labirent sahnesi ----------
+const labR = makeRenderer($('lab3d')), labScene = new THREE.Scene();
+const labCam = new THREE.PerspectiveCamera(34, 1, 0.1, 50); labCam.position.set(3.4, 1.6, 4.2); labCam.lookAt(0, 0, 0);
+labScene.add(new THREE.HemisphereLight(0xdfefff, 0x223344, 1.2));
+const sun2 = new THREE.DirectionalLight(0xffffff, 1.1); sun2.position.set(3, 4, 3); labScene.add(sun2);
+const labG = new THREE.Group(); labG.matrixAutoUpdate = false; labScene.add(labG);
+labScene.add(new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-1.9, 1.3, 0), 0.9, 0x9aa8b6, 0.22, 0.14));
+let labObjs = [], cupula = null, particles = [], labCenter = [0, 0, 0], affected = null;
+const pMat = new THREE.MeshStandardMaterial({ color: 0xfff7d6, emissive: 0x665c33, roughness: 0.4 });
+window.__pMat = pMat; sceneColors();
+const pGeo = new THREE.SphereGeometry(0.045, 10, 8);
+function makeLabel(text, color) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const g = c.getContext('2d'); g.font = '600 30px -apple-system, sans-serif'; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 32);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(0.9, 0.225, 1); return s;
+}
+function buildLab() {
+  const cc = run.C.cond, central = cc.canal === 'CENTRAL', side = cc.side, aff = central ? null : cc.canal;
+  const key = side + (aff || 'none') + state.parts.length;
+  $('labTitle').innerHTML = `<span class="h-long">2 · LABİRENT – ${side === 'R' ? 'sağ' : 'sol'} kulak, büyütülmüş</span><span class="h-short">Labirent (${side === 'R' ? 'sağ' : 'sol'})</span>`;
+  if (key === labKey) return; labKey = key;
+  for (const m of labObjs) labG.remove(m); labObjs = []; particles = []; cupula = null; affected = null;
+  const add = (m) => { labG.add(m); labObjs.push(m); return m; };
+  const canals = ['HC', 'PC', 'AC'].map((n) => V.canal(side, n));
+  labCenter = [0, 1, 2].map((i) => canals.reduce((s, C) => s + C.c[i], 0) / 3);
+  const off = (p) => T3(V.v.sub(p, labCenter));
+  for (const C of canals) {
+    const pts = []; for (let th = C.th0; th <= C.th1; th += 3) pts.push(off(V.point(C, th)));
+    const isAff = C.name === aff;
+    add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, isAff ? 0.085 : 0.06, 12, false),
+      new THREE.MeshStandardMaterial({ color: isAff ? 0x4cc2ff : 0x8395a7, transparent: true, opacity: isAff ? 0.55 : 0.35, roughness: 0.3 })));
+    const amp = add(new THREE.Mesh(new THREE.SphereGeometry(isAff ? 0.17 : 0.13, 20, 14), new THREE.MeshStandardMaterial({ color: isAff ? 0x4cc2ff : 0x8395a7, transparent: true, opacity: 0.35 })));
+    amp.position.copy(off(V.point(C, C.th0)));
+    const lab = add(makeLabel(CANAL_TR[C.name], isAff ? window.__css('--per') : window.__css('--mut')));
+    lab.position.copy(off(V.point(C, { HC: 150, PC: 30, AC: 70 }[C.name], 1.35)));
+    if (isAff) affected = C;
+  }
+  const ref = affected || canals[1];
+  const utr = add(new THREE.Mesh(new THREE.SphereGeometry(0.33, 24, 16), new THREE.MeshStandardMaterial({ color: 0x8395a7, transparent: true, opacity: 0.25 })));
+  utr.scale.set(1.3, 0.8, 1); utr.position.copy(off(V.point(canals[1], (canals[1].th1 + canals[1].th0 + 360) / 2, 1.0)));
+  const ul = add(makeLabel('utrikül', window.__css('--mut'))); ul.position.copy(utr.position).add(new THREE.Vector3(0, -0.45, 0));
+  if (!affected) return;
+  cupula = add(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 24), new THREE.MeshStandardMaterial({ color: 0xffffff })));
+  const cl = add(makeLabel('kupula', window.__css('--ink'))); cl.position.copy(off(V.point(ref, ref.th0, 1.38)));
+  for (let i = 0; i < state.parts.length; i++) particles.push(add(new THREE.Mesh(pGeo, pMat)));
+}
+function placeLabyrinth(s) {
+  labG.matrix.copy(mat3(V.headMatrix(s.pose)));
+  const C = affected; if (!C) return;
+  const off = (p) => T3(V.v.sub(p, labCenter));
+  s.th.forEach((th, i) => {
+    const m = particles[i]; if (!m) return;
+    if (th === null) { m.visible = false; return; }
+    m.visible = true;
+    const j = [Math.sin(i * 2.3) * 0.05, Math.cos(i * 1.7) * 0.05, Math.sin(i * 3.1) * 0.05];
+    m.position.copy(off(V.v.add(V.point(C, th), j)));
+  });
+  const th0 = C.th0 + 8, pos = off(V.point(C, th0)), tan = T3(V.tangent(C, th0)).normalize();
+  const defl = Math.max(-1, Math.min(1, s.cupula / 2));
+  cupula.position.copy(pos).addScaledVector(tan, defl * 0.12);
+  cupula.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan);
+  cupula.material.color.set(s.e > 0.05 ? 0x3ddc84 : s.e < -0.02 ? 0xff6b6b : 0xffffff);
+}
+
+// ---------- 3) gözler ----------
+const eyesC = $('eyes'), eg = eyesC.getContext('2d');
+const eye = { h: 0, v: 0, t: 0 };
+function updateEyes(n, dtReal) {
+  const A = 1.0, k = 0.9;
+  if (n.mag > 0.12) {
+    const u = { h: n.H / n.mag, v: n.V / n.mag, t: n.T / n.mag };
+    eye.h -= u.h * n.mag * k * dtReal; eye.v -= u.v * n.mag * k * dtReal; eye.t -= u.t * n.mag * k * dtReal;
+    if (-(eye.h * u.h + eye.v * u.v + eye.t * u.t) > A) { eye.h = u.h * A * 0.5; eye.v = u.v * A * 0.5; eye.t = u.t * A * 0.5; }
+  } else { eye.h *= 0.9; eye.v *= 0.9; eye.t *= 0.9; }
+}
+function arrow(x0, y0, x1, y1) { eg.beginPath(); eg.moveTo(x0, y0); eg.lineTo(x1, y1); eg.stroke(); const a = Math.atan2(y1 - y0, x1 - x0); eg.beginPath(); eg.moveTo(x1, y1); eg.lineTo(x1 - 9 * Math.cos(a - 0.5), y1 - 9 * Math.sin(a - 0.5)); eg.lineTo(x1 - 9 * Math.cos(a + 0.5), y1 - 9 * Math.sin(a + 0.5)); eg.fill(); }
+function drawEyes(n) {
+  const d = devicePixelRatio, w = eyesC.width / d, h = eyesC.height / d;
+  eg.setTransform(d, 0, 0, d, 0, 0); eg.clearRect(0, 0, w, h);
+  eg.fillStyle = '#e8c1a0'; eg.beginPath(); eg.ellipse(w / 2, h * 0.5, w * 0.44, h * 0.42, 0, 0, Math.PI * 2); eg.fill();
+  eg.fillStyle = '#2d2420'; eg.beginPath(); eg.ellipse(w / 2, h * 0.14, w * 0.42, h * 0.11, 0, Math.PI, 0); eg.fill();
+  const r = Math.min(w * 0.15, h * 0.17);
+  [['sağ gözü', w * 0.3], ['sol gözü', w * 0.7]].forEach(([lab, cx]) => {
+    const cy = h * 0.47;
+    eg.fillStyle = '#fbfbf8'; eg.beginPath(); eg.ellipse(cx, cy, r * 1.35, r * 0.95, 0, 0, Math.PI * 2); eg.fill();
+    eg.save(); eg.beginPath(); eg.ellipse(cx, cy, r * 1.35, r * 0.95, 0, 0, Math.PI * 2); eg.clip();
+    eg.translate(cx - eye.h * r * 0.7, cy - eye.v * r * 0.7); eg.rotate(-eye.t * 0.9);
+    const grd = eg.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 0.62); grd.addColorStop(0, '#6aa56b'); grd.addColorStop(1, '#2d5e3e');
+    eg.fillStyle = grd; eg.beginPath(); eg.arc(0, 0, r * 0.62, 0, Math.PI * 2); eg.fill();
+    eg.strokeStyle = 'rgba(255,255,255,.22)'; eg.lineWidth = 1;
+    for (let a = 0; a < 24; a++) { const ang = a * Math.PI / 12; eg.beginPath(); eg.moveTo(Math.cos(ang) * r * 0.3, Math.sin(ang) * r * 0.3); eg.lineTo(Math.cos(ang) * r * 0.6, Math.sin(ang) * r * 0.6); eg.stroke(); }
+    eg.fillStyle = '#ffd166'; eg.beginPath(); eg.arc(0, -r * 0.48, r * 0.08, 0, Math.PI * 2); eg.fill();
+    eg.fillStyle = '#0b0b0b'; eg.beginPath(); eg.arc(0, 0, r * 0.26, 0, Math.PI * 2); eg.fill();
+    eg.restore();
+    eg.fillStyle = '#3a2a20'; eg.font = `600 ${w < 260 ? 10 : 12}px -apple-system, sans-serif`; eg.textAlign = 'center'; eg.fillText(w < 260 ? lab.split(' ')[0] : 'Hastanın ' + lab, cx, cy + r * 1.35);
+  });
+  if (n.mag > 0.15) {
+    const cx = w / 2, cy = h * 0.83, L = 30;
+    eg.strokeStyle = '#c0392b'; eg.fillStyle = '#c0392b'; eg.lineWidth = 3;
+    const vx = -n.H / n.mag, vy = -n.V / n.mag;
+    if (Math.hypot(vx, vy) > 0.2) arrow(cx, cy, cx + vx * L, cy + vy * L);
+    if (Math.abs(n.T / n.mag) > 0.2) {
+      eg.beginPath(); eg.arc(cx + 70, cy, 16, -Math.PI * 0.9, -Math.PI * 0.1, false); eg.stroke();
+      const ex = n.T > 0 ? cx + 70 - 16 * Math.cos(Math.PI * 0.1) : cx + 70 + 16 * Math.cos(Math.PI * 0.1), ey = cy - 16 * Math.sin(Math.PI * 0.1);
+      eg.beginPath(); eg.arc(ex, ey, 4, 0, Math.PI * 2); eg.fill();
+    }
+    eg.fillStyle = '#3a2a20'; eg.font = '11px -apple-system, sans-serif'; if (w >= 260) eg.fillText('hızlı faz', cx - 60, cy + 4);
+  }
+}
+function describe(n) {
+  if (n.mag < 0.15) return 'Nistagmus yok.';
+  const p = [];
+  if (Math.abs(n.V) > 0.25 * n.mag) p.push(n.V > 0 ? '<b>yukarı vuran</b>' : '<b>aşağı vuran</b>');
+  if (Math.abs(n.H) > 0.25 * n.mag) p.push(n.H > 0 ? '<b>hastanın sağına vuran</b>' : '<b>hastanın soluna vuran</b>');
+  if (Math.abs(n.T) > 0.25 * n.mag) p.push(`<b>torsiyonel</b> (üst kutup hastanın <b>${n.T > 0 ? 'SAĞ' : 'SOL'}</b> kulağına vuruyor)`);
+  return p.join(' + ') + ` · şiddet ${n.mag.toFixed(1)}`;
+}
+
+// ---------- grafik ----------
+const chartC = $('chart'), cg = chartC.getContext('2d');
+function drawChart(cursorT) {
+  if (!run) return;
+  const d = devicePixelRatio, W = chartC.width / d, Hh = chartC.height / d;
+  cg.setTransform(d, 0, 0, d, 0, 0); cg.clearRect(0, 0, W, Hh);
+  const T = run.tl.total, x = (t) => 36 + (W - 46) * t / T, ymax = 3, y = (v) => Hh / 2 - (Hh / 2 - 14) * v / ymax;
+  const C3 = window.__css; cg.strokeStyle = C3('--line'); cg.lineWidth = 1; cg.beginPath(); cg.moveTo(36, y(0)); cg.lineTo(W - 10, y(0)); cg.stroke();
+  cg.fillStyle = C3('--mut'); cg.font = '11px -apple-system, sans-serif';
+  let last = -1;
+  run.tl.segs.forEach((s, i) => { const li = run.segLi[i]; if (li === last) return; last = li; cg.strokeStyle = C3('--line'); cg.beginPath(); cg.moveTo(x(s.t0), 6); cg.lineTo(x(s.t0), Hh - 6); cg.stroke(); cg.fillText(String(li + 1), x(s.t0) + 3, 14); });
+  const step = Math.max(1, Math.floor(run.series.length / 1500));
+  const plot = (key, color, w = 1.8, dash = []) => { cg.setLineDash(dash); cg.strokeStyle = color; cg.lineWidth = w; cg.beginPath(); run.series.forEach((p, i) => { if (i % step) return; const X = x(p.t), Y = y(Math.max(-ymax, Math.min(ymax, p.nyst[key]))); i ? cg.lineTo(X, Y) : cg.moveTo(X, Y); }); cg.stroke(); };
+  plot('H', C3('--ch')); plot('T', C3('--ct'), 5); plot('V', C3('--cv'), 2, [6, 4]); cg.setLineDash([]);
+  cg.fillText('0', 22, y(0) + 4); cg.fillText('sn →', W - 40, Hh - 4);
+  if (cursorT !== undefined) { cg.strokeStyle = C3('--acc'); cg.lineWidth = 2; cg.beginPath(); cg.moveTo(x(cursorT), 4); cg.lineTo(x(cursorT), Hh - 4); cg.stroke(); }
+}
+
+// ---------- metinler ----------
+function texts(s) {
+  const seg = run.tl.segs[s.seg], li = run.segLi[s.seg];
+  document.querySelectorAll('#steps li').forEach((el, i) => el.classList.toggle('on', i === li));
+  $('poseText').innerHTML = `<b>Adım ${li + 1}:</b> ${seg.label}`;
+  $('clPose').innerHTML = $('poseText').innerHTML;
+  const C = run.C, cc = C.cond;
+  if (cc.canal === 'CENTRAL') {
+    $('labText').innerHTML = 'Labirent normal; otokonya yok. Nistagmus beyin sapı / serebellum kaynaklı bir patern olarak çizilir.';
+    $('clLab').innerHTML = '<b>Labirent:</b> normal (santral patern)';
+  } else {
+    const fugal = s.cupula > 0.05, petal = s.cupula < -0.05;
+    const flow = fugal ? 'ampullofugal (ampulladan uzağa)' : petal ? 'ampullopetal (ampullaya doğru)' : 'yok';
+    const ex = s.e > 0.05 ? '<span class="exc">uyarı (ateşleme ↑)</span>' : s.e < -0.02 ? '<span class="inh">inhibisyon (ateşleme ↓)</span>' : 'nötr';
+    const n = state.parts.length;
+    const rule = cc.canal === 'HC' ? 'Horizontal kanalda ampullopetal akım uyarır.' : 'Dikey kanallarda (AC, PC) ampullofugal akım uyarır.';
+    $('labText').innerHTML = `${CANAL_TR[cc.canal]} kanal · endolenf akımı: <b>${flow}</b><br>Kanal: ${ex}<br>Kanalda kalan partikül: ${s.th.filter((x) => x !== null).length}/${n}` +
+      (cc.type === 'cupulo' ? ` · kupulaya yapışık: ${s.stuck}` : '') + `<br><span class="mut small">${rule}</span>`;
+    $('clLab').innerHTML = `<b>${CANAL_TR[cc.canal]} kanal:</b> akım ${flow.split(' ')[0]} · ${ex}`;
+  }
+  $('clEye').innerHTML = '<b>Gözler:</b> ' + describe(s.nyst);
+  $('eyeText').innerHTML = describe(s.nyst) + (s.nyst.mag > 0.15 && cc.canal !== 'CENTRAL' ? `<br><span class="mut small">${s.e > 0 ? 'Uyarılan kanalın düzleminde (Ewald 1). Hızlı faz, beynin algıladığı dönüş yönünde.' : 'İnhibisyon: ters yönde, daha zayıf (Ewald 2).'}</span>` : '');
+}
+function showResult() {
+  const el = $('result'); if (!el || !run) return;
+  const last = run.series[run.series.length - 1], C = run.C, pr = run.pr;
+  if (pr.kind !== 'treat') { el.textContent = ''; return; }
+  const left = last.th.filter((x) => x !== null).length, n = state.parts.length;
+  if (pr.detaches) {
+    el.innerHTML = last.stuck === 0 ? `<span class="ok">Sonuç: debris kupuladan koptu, kanalda serbest (${left}/${n}). Şimdi "Test / manevra"dan Supine roll'u seçip "Durumu koruyarak çalıştır"a basın: nistagmus geotropiğe döner. Ardından geotropik Gufoni ile temizlenir.</span>` : `<span class="bad">Debris hâlâ kupulada.</span>`;
+  } else el.innerHTML = left === 0 ? `<span class="ok">Sonuç: tüm partiküller utrikülüse döndü. Kontrol testi için bir tanı testini seçip "Durumu koruyarak çalıştır".</span>` : `<span class="bad">Sonuç: ${left}/${n} partikül kanalda kaldı.</span>`;
+}
+
+// ---------- döngü ----------
+let tSim = 0, playing = false, lastFrame = performance.now(), shown = false;
+const sampleAt = (t) => run.series[Math.max(0, Math.min(run.series.length - 1, Math.round(t / run.dt)))];
+function resize() {
+  // dar panelde (telefon, yan yana) sahne kesilmesin: en-boy oranı düşünce kamerayı uzaklaştır
+  for (const [r, cam, cv, ref] of [[bodyR, bodyCam, $('body3d'), 1.25], [labR, labCam, $('lab3d'), 1.0]]) { const w = cv.clientWidth, h = cv.clientHeight; if (!w) continue; r.setSize(w, h, false); cam.aspect = w / h; cam.zoom = Math.min(1, cam.aspect / ref); cam.updateProjectionMatrix(); }
+  for (const cv of [eyesC, chartC]) { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; }
+  drawChart(tSim);
+}
+const setPlay = (p) => { playing = p; $('play').textContent = p ? '❚❚ Duraklat' : '▶ Oynat'; };
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!$('t-simulator').classList.contains('on')) { lastFrame = now; return; }
+  if (!shown) { shown = true; resize(); }
+  const dtReal = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now;
+  if (playing) { tSim += dtReal * +$('speed').value; if (tSim >= run.tl.total) { tSim = run.tl.total; setPlay(false); showResult(); } }
+  const s = sampleAt(tSim);
+  placeBody(s.pose); placeLabyrinth(s);
+  updateEyes(s.nyst, dtReal * (playing ? Math.min(4, +$('speed').value) : 0));
+  drawEyes(s.nyst); texts(s);
+  $('scrub').value = Math.round(1000 * tSim / run.tl.total); $('clock').textContent = tSim.toFixed(1) + ' sn';
+  drawChart(tSim);
+  orbit.update(); bodyR.render(bodyScene, bodyCam); labR.render(labScene, labCam);
+}
+$('play').onclick = () => { if (tSim >= run.tl.total) tSim = 0; setPlay(!playing); };
+$('reset').onclick = () => { setPlay(false); compute(false); };
+$('keep').onclick = () => { compute(true); setPlay(true); };
+$('cond').onchange = () => { setPlay(false); fillProto(); compute(false); };
+$('proto').onchange = () => { setPlay(false); compute(false, true); };
+$('scrub').oninput = (e) => { setPlay(false); tSim = run.tl.total * e.target.value / 1000; if (e.target.value == 1000) showResult(); };
+addEventListener('resize', resize);
+// yan yana / alt alta: telefonda varsayılan yan yana, seçim hatırlanır
+function setLay(c) {
+  $('t-simulator').classList.toggle('compact', c);
+  $('layBtn').textContent = c ? 'Alt alta' : 'Yan yana';
+  try { localStorage.setItem('vdlay', c ? '1' : '0'); } catch (e) {}
+  requestAnimationFrame(resize);
+}
+{ let v = null; try { v = localStorage.getItem('vdlay'); } catch (e) {}
+  setLay(v === null ? matchMedia('(max-width: 720px)').matches : v === '1'); }
+$('layBtn').onclick = () => setLay(!$('t-simulator').classList.contains('compact'));
+window.addEventListener('modechange', () => { sceneColors(); labKey = ''; if (run) buildLab(); drawChart(tSim); });
+window.addEventListener('tabshown', (e) => {
+  if (e.detail !== 'simulator') return;
+  const p = window.__simPreset; window.__simPreset = null;
+  if (p) { $('cond').value = p.id; fillProto(p.p); setPlay(false); compute(false); }
+  shown = false;
+});
+fillProto(); compute(false); requestAnimationFrame(frame);
+window.__route && window.__route();
+window.__dbg = { V, eye, get run() { return run; }, get t() { return tSim; }, set t(x) { tSim = x; }, compute };
+</script>
+</body>
+</html>
